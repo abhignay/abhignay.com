@@ -33,12 +33,13 @@ SOCIAL = [
     ("Flickr", "https://www.flickr.com/photos/202569144@N06/"),
 ]
 
-# Flight computer outlines in millimetres, used by {{lineup}}.
+# Flight computer outlines in millimetres, used by {{lineup}}:
+# name, width, height, corner radius (0 = square corners).
 BOARDS = [
-    ("SNIX R2", 67, 97),
-    ("SNIX R2B", 50, 86),
-    ("SAFAC r1", 42, 78),
-    ("TFAC r1 to r3", 45, 85),
+    ("SNIX R2", 67, 97, 0),
+    ("SNIX R2B", 50, 86, 0),
+    ("SAFAC r1", 42, 78, 5),
+    ("TFAC r1 to r3", 45, 85, 5),
 ]
 
 PAGE = """<!DOCTYPE html>
@@ -242,19 +243,19 @@ def video(match, root=""):
 
 def lineup(_match):
     scale, gap, pad_top, label_h, pad_side = 2, 44, 30, 54, 30
-    tallest = max(h for _, _, h in BOARDS) * scale
-    width = sum(w * scale for _, w, _ in BOARDS) + gap * (len(BOARDS) - 1) + 2 * pad_side
+    tallest = max(h for _, _, h, _ in BOARDS) * scale
+    width = sum(w * scale for _, w, _, _ in BOARDS) + gap * (len(BOARDS) - 1) + 2 * pad_side
     height = pad_top + tallest + label_h
     out = [
         f'<svg class="lineup" viewBox="0 0 {width} {height}" role="img" '
         f'aria-label="Outlines of the four flight computer board sizes, drawn to the same scale">'
     ]
     x = pad_side
-    for name, w, h in BOARDS:
+    for name, w, h, r in BOARDS:
         bw, bh = w * scale, h * scale
         y = pad_top + tallest - bh
         cx = x + bw / 2
-        out.append(f'<rect class="board" x="{x + 1}" y="{y}" width="{bw - 2}" height="{bh}" rx="5"/>')
+        out.append(f'<rect class="board" x="{x + 1}" y="{y}" width="{bw - 2}" height="{bh}" rx="{r}"/>')
         for hx, hy in ((x + 11, y + 10), (x + bw - 11, y + 10), (x + 11, y + bh - 10), (x + bw - 11, y + bh - 10)):
             out.append(f'<circle class="hole" cx="{hx}" cy="{hy}" r="3.5"/>')
         out.append(f'<text class="dim" x="{cx}" y="{y - 9}" text-anchor="middle">{w} &#215; {h} mm</text>')

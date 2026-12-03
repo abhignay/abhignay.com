@@ -546,6 +546,3 @@ table.flights th:nth-child(2), table.flights th:nth-child(3) { width: 45%; }
   .side > .figs > figure { width: calc(var(--r, 1) * min(var(--side-h, 28rem), 26rem)); }
 }
 .figs-1.wide { max-width: 60rem; }
-
-/* SNIX R2 and R2B board photos: square corners. */
-img[src$="snix-r2.jpg"], img[src$="snix-r2b.jpg"] { border-radius: 0; }
