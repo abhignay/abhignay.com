@@ -523,3 +523,26 @@ table.flights th:nth-child(2), table.flights th:nth-child(3) { width: 45%; }
 /* Soft backdrop behind the 3D model and photos. */
 :root { --stage-glow: #ffffff; --stage-edge: #dde3ec; }
 :root[data-theme="dark"] { --stage-glow: #2a3347; --stage-edge: #121824; }
+
+/* Text with photos beside it (the tall, thin rocket pictures on the Rockets page).
+   The photos keep a fixed height (--side-h) and the text takes the rest of the row. */
+.side {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5rem;
+  max-width: 60rem;
+}
+.side > .prose { flex: 1 1 0; min-width: 0; }
+.side > .figs { flex: none; margin-top: 1rem; }
+.side > .figs > figure {
+  flex: none;
+  width: calc(var(--r, 1) * var(--side-h, 28rem));
+  min-width: 0;
+  max-width: none;
+}
+@media (max-width: 40rem) {
+  .side { flex-direction: column; gap: 0; }
+  .side > .figs { margin-top: 1.5rem; }
+  .side > .figs > figure { width: calc(var(--r, 1) * min(var(--side-h, 28rem), 26rem)); }
+}
+.figs-1.wide { max-width: 60rem; }
