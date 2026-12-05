@@ -1,13 +1,13 @@
-/* Palette: cool drafting paper, navy ink, Kapton-tape amber for hardware and
-   work in progress, one blue for links. */
+/* Palette ("Lunar"): moon-dust grey paper, graphite ink, Kapton-tape amber for
+   hardware and work in progress, one blue for links. Dark mode is true-black space. */
 :root {
-  --paper: #f2f4f6;
-  --panel: #ffffff;
-  --ink: #131b2e;
-  --muted: #566076;
-  --line: #d3d9e2;
+  --paper: #eef0f2;
+  --panel: #f9fafb;
+  --ink: #1b1e23;
+  --muted: #5d646e;
+  --line: #d4d8de;
   --kapton: #f2a900;
-  --kapton-soft: #fbe6ae;
+  --kapton-soft: #f8e3a6;
   --link: #2343c9;
   --on-ink: #ffffff;
   --missing-stripe: rgba(19, 27, 46, 0.035);
@@ -18,15 +18,15 @@
 /* Dark mode: same roles, night-shift values. Chosen by the toggle in the header,
    or by the visitor's system setting until they use the toggle. */
 :root[data-theme="dark"] {
-  --paper: #10151f;
-  --panel: #1a2130;
-  --ink: #e4e8f0;
-  --muted: #9aa5ba;
-  --line: #2d3647;
+  --paper: #0b0c0f;
+  --panel: #15171b;
+  --ink: #eaecef;
+  --muted: #8d939c;
+  --line: #24272d;
   --kapton: #f2a900;
-  --kapton-soft: #3d3112;
+  --kapton-soft: #3a2f10;
   --link: #93a8ff;
-  --on-ink: #10151f;
+  --on-ink: #0b0c0f;
   --missing-stripe: rgba(228, 232, 240, 0.05);
   color-scheme: dark;
 }
@@ -423,7 +423,7 @@ table.flights th:nth-child(2), table.flights th:nth-child(3) { width: 45%; }
 .feature-stage {
   position: relative;
   height: clamp(22rem, 60vh, 36rem);
-  background: radial-gradient(ellipse 85% 75% at 50% 40%, var(--stage-glow), var(--stage-edge));
+  background: var(--space);
   border: 1px solid var(--line);
   border-radius: 3px;
   overflow: hidden;
@@ -520,9 +520,6 @@ table.flights th:nth-child(2), table.flights th:nth-child(3) { width: 45%; }
   .feature-thumbs button { width: calc((100% - 2.4rem) / 5); max-width: 4.75rem; }
 }
 
-/* Soft backdrop behind the 3D model and photos. */
-:root { --stage-glow: #ffffff; --stage-edge: #dde3ec; }
-:root[data-theme="dark"] { --stage-glow: #2a3347; --stage-edge: #121824; }
 
 /* Text with photos beside it (the tall, thin rocket pictures on the Rockets page).
    The photos keep a fixed height (--side-h) and the text takes the rest of the row. */
@@ -546,3 +543,62 @@ table.flights th:nth-child(2), table.flights th:nth-child(3) { width: 45%; }
   .side > .figs > figure { width: calc(var(--r, 1) * min(var(--side-h, 28rem), 26rem)); }
 }
 .figs-1.wide { max-width: 60rem; }
+
+/* ------------------------------------------------------------------
+   Space theme: the page sits on a faint dot grid, like drafting paper
+   in light mode and a quiet star field in dark mode. Content that needs
+   a calm surface (the feature box, project rows) sits on rounded cards.
+   ------------------------------------------------------------------ */
+:root {
+  --dot: rgba(27, 30, 35, 0.14);
+  --star: rgba(27, 30, 35, 0.10);
+  --space:
+    radial-gradient(circle, var(--dot) 1px, transparent 1.4px) 0 0 / 24px 24px,
+    var(--paper);
+  --radius: 14px;
+  --card-shadow: 0 1px 2px rgba(19, 27, 46, 0.04), 0 8px 24px -12px rgba(19, 27, 46, 0.12);
+}
+:root[data-theme="dark"] {
+  --dot: rgba(234, 236, 239, 0.07);
+  --star: rgba(234, 236, 239, 0.4);
+  --space:
+    radial-gradient(circle, var(--star) 1px, transparent 1.6px) 37px 61px / 193px 167px,
+    radial-gradient(circle, var(--star) 0.8px, transparent 1.4px) 121px 13px / 271px 229px,
+    radial-gradient(circle, var(--dot) 1px, transparent 1.4px) 0 0 / 24px 24px,
+    var(--paper);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -14px rgba(0, 0, 0, 0.6);
+}
+body { background: var(--space); background-attachment: fixed; }
+.site-header { background: transparent; }
+
+/* Feature box as one card: 3D view on the left, text on the right. */
+.feature {
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+.feature-media { border-right: 1px solid var(--line); }
+.feature-stage { border: 0; border-radius: 0; border-bottom: 1px solid var(--line); background: var(--space); }
+.feature-thumbs { margin: 0; padding: 0.75rem 1rem 1rem; }
+.feature-text { padding: clamp(1.5rem, 3vw, 2.5rem); }
+@media (max-width: 52rem) {
+  .feature-media { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
+/* Project rows as cards. */
+.projects { border-top: 0; display: grid; gap: 1rem; }
+.projects li { border-bottom: 0; }
+.project {
+  padding: 1.25rem 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.15s;
+}
+.project:hover { border-color: var(--kapton); }
