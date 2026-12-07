@@ -23,3 +23,5 @@
 .flight-chart .u-select { background: rgba(242, 169, 0, 0.15); }
 .flight-chart .u-over { cursor: crosshair; }
 .flight-hint { color: var(--muted); font-size: 0.9rem; margin: 0.75rem 0 0; }
+.flight-chart .u-legend .u-marker { width: 0.7em; height: 0.7em; border-radius: 2px; margin-right: 0.35em; }
+.flight-chart .u-legend th { font-weight: 500; }

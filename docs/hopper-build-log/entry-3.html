@@ -84,7 +84,7 @@
 
   <!-- Flight videos and data. To add a flight, fill in its entry in the list below:
        video and csv file paths, and videoOffset = seconds into the video when Flight Time is 0. -->
-  <link rel="stylesheet" href="../assets/flight-viewer.css?v=2">
+  <link rel="stylesheet" href="../assets/flight-viewer.css?v=3">
   <section class="flight-viewer" data-flight-viewer>
     <div class="flight-bar">
       <label>Flight <select class="flight-select"></select></label>
@@ -98,37 +98,18 @@
   </section>
   <script type="application/json" id="flight-list">
   [
-    {
-      "name": "IFT 1",
-      "video": "../assets/flights/ift-1.mp4",
-      "csv": "../assets/flights/ift-1.csv",
-      "videoOffset": 2.78
-    },
-    {
-      "name": "IFT 2"
-    },
-    {
-      "name": "IFT 3"
-    },
-    {
-      "name": "IFT 4"
-    },
-    {
-      "name": "IFT 5"
-    },
-    {
-      "name": "IFT 6"
-    },
-    {
-      "name": "IFT 7"
-    },
-    {
-      "name": "IFT 8"
-    }
+    {"name": "IFT 1", "video": "../assets/flights/ift-1.mp4", "csv": "../assets/flights/ift-1.csv", "videoOffset": 2.83},
+    {"name": "IFT 2", "video": "../assets/flights/ift-2.mp4", "csv": "../assets/flights/ift-2.csv", "videoOffset": 0.19},
+    {"name": "IFT 3", "video": "../assets/flights/ift-3.mp4", "csv": "../assets/flights/ift-3.csv", "videoOffset": 1.32},
+    {"name": "IFT 4", "video": "../assets/flights/ift-4.mp4", "csv": "../assets/flights/ift-4.csv", "videoOffset": 1.12},
+    {"name": "IFT 5", "video": "../assets/flights/ift-5.mp4", "csv": "../assets/flights/ift-5.csv", "videoOffset": 1.45},
+    {"name": "IFT 6", "video": "../assets/flights/ift-6.mp4", "csv": "../assets/flights/ift-6.csv", "videoOffset": 1.43},
+    {"name": "IFT 7", "video": "../assets/flights/ift-7.mp4", "csv": "../assets/flights/ift-7.csv", "videoOffset": 4.1},
+    {"name": "IFT 8", "video": "../assets/flights/ift-8.mp4", "csv": "../assets/flights/ift-8.csv", "videoOffset": 1.62}
   ]
   </script>
   <script src="../assets/js/uPlot.iife.min.js?v=2"></script>
-  <script src="../assets/js/flight-viewer.js?v=2"></script>
+  <script src="../assets/js/flight-viewer.js?v=3"></script>
 
   <!-- Link to the entries before and after this one. Leave <span></span> where there is none. -->
   <nav class="pager" aria-label="Build log entries">

@@ -126,7 +126,8 @@
         series: series, axes: axes,
         scales: { x: { time: false } },
         cursor: { sync: { key: "flight", setSeries: false }, drag: { x: true, y: false } },
-        legend: { live: true },
+        // Small filled squares in the series colour, instead of empty outlined boxes.
+        legend: { live: true, markers: { width: 0, fill: function (u, si) { return palette[si - 1]; } } },
         hooks: {
           drawClear: [function (u) {
             var c = u.ctx; c.save();
