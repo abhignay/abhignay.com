@@ -13,7 +13,7 @@ nav: index
        description line, then write the entry. Delete any photo or video block you
        don't need. Photos go in docs/assets/img/, videos in docs/assets/video/. -->
   <div class="prose">
-    <p>This was by far the hardest part of the hopper for me. I can design PCBs and draw up models in CAD all the livelong day, but when it comes to direction cosine matrices and
+    <p>This was by far the hardest part of the hopper for me. I can design PCBs and draw up models in CAD fairly easily, but when it comes to direction cosine matrices and
       quaterions my brain just decides to take a nap. This month, I spent quite a bit of time trying to understand all the math behind attitude estimation and control, modelling my
       hopper in Simulink and implementing those controllers in software. Here, I'll go over some of the decisions I made while figuring out to build the control system for this vehicle.
     </p>
@@ -23,7 +23,16 @@ nav: index
       What I personally found very helpful as someone with a high school level math background was <a href="https://engineeringmedia.com/videos">Brian Douglas's videos</a> on control theory and understanding PID controllers.
     </p>
 
+    <p>For the controller architecture, I looked at examples of how others approached this control proble. I looked at Thrust-Vectored rockets, quadcopters, declassified missile papers, before
+      finally settling on a cascaded PID controller. Note all of this is only for the hover controller, I haven't started work on the position controller yet.
+    </p>
+
+    <p>After settling on the controller I started </p>
+
+    <h2>Other Software Changes</h2>
+
     <p></p>
+
   </div>
 
   <!-- One photo:
