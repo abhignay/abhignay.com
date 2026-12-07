@@ -37,6 +37,53 @@ nav: index
     </table>
   </div>
 
+  <!-- Flight videos and data. To add a flight, fill in its entry in the list below:
+       video and csv file paths, and videoOffset = seconds into the video when Flight Time is 0. -->
+  <section class="flight-viewer" data-flight-viewer>
+    <div class="flight-bar">
+      <label>Flight <select class="flight-select"></select></label>
+      <button class="flight-prev" type="button">Previous</button>
+      <button class="flight-next" type="button">Next</button>
+    </div>
+    <video controls playsinline preload="metadata"></video>
+    <div class="flight-readout"></div>
+    <div class="flight-charts"></div>
+    <p class="flight-hint">Hover to read values. Drag across a graph to zoom in, double-click to zoom back out. Click a point to jump the video there.</p>
+  </section>
+  <script type="application/json" id="flight-list">
+  [
+    {
+      "name": "IFT 1",
+      "video": "../assets/flights/ift-1.mp4",
+      "csv": "../assets/flights/ift-1.csv",
+      "videoOffset": 2.78
+    },
+    {
+      "name": "IFT 2"
+    },
+    {
+      "name": "IFT 3"
+    },
+    {
+      "name": "IFT 4"
+    },
+    {
+      "name": "IFT 5"
+    },
+    {
+      "name": "IFT 6"
+    },
+    {
+      "name": "IFT 7"
+    },
+    {
+      "name": "IFT 8"
+    }
+  ]
+  </script>
+  <script src="../assets/js/uPlot.iife.min.js"></script>
+  <script src="../assets/js/flight-viewer.js"></script>
+
   <!-- Link to the entries before and after this one. Leave <span></span> where there is none. -->
   <nav class="pager" aria-label="Build log entries">
     <span></span>

@@ -602,3 +602,28 @@ body { background: var(--space); background-attachment: fixed; }
   transition: border-color 0.15s;
 }
 .project:hover { border-color: var(--kapton); }
+
+/* uPlot chart library styles (MIT licence, see assets/js/uPlot.LICENSE.txt). */
+.uplot, .uplot *, .uplot *::before, .uplot *::after {box-sizing: border-box;}.uplot {font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";line-height: 1.5;width: min-content;}.u-title {text-align: center;font-size: 18px;font-weight: bold;}.u-wrap {position: relative;user-select: none;}.u-over, .u-under {position: absolute;}.u-under {overflow: hidden;}.uplot canvas {display: block;position: relative;width: 100%;height: 100%;}.u-axis {position: absolute;}.u-legend {font-size: 14px;margin: auto;text-align: center;}.u-inline {display: block;}.u-inline * {display: inline-block;}.u-inline tr {margin-right: 16px;}.u-legend th {font-weight: 600;}.u-legend th > * {vertical-align: middle;display: inline-block;}.u-legend .u-marker {width: 1em;height: 1em;margin-right: 4px;background-clip: padding-box !important;}.u-inline.u-live th::after {content: ":";vertical-align: middle;}.u-inline:not(.u-live) .u-value {display: none;}.u-series > * {padding: 4px;}.u-series th {cursor: pointer;}.u-legend .u-off > * {opacity: 0.3;}.u-select {background: rgba(0,0,0,0.07);position: absolute;pointer-events: none;}.u-cursor-x, .u-cursor-y {position: absolute;left: 0;top: 0;pointer-events: none;will-change: transform;}.u-hz .u-cursor-x, .u-vt .u-cursor-y {height: 100%;border-right: 1px dashed #607D8B;}.u-hz .u-cursor-y, .u-vt .u-cursor-x {width: 100%;border-bottom: 1px dashed #607D8B;}.u-cursor-pt {position: absolute;top: 0;left: 0;border-radius: 50%;border: 0 solid;pointer-events: none;will-change: transform;/*this has to be !important since we set inline "background" shorthand */background-clip: padding-box !important;}.u-axis.u-off, .u-select.u-off, .u-cursor-x.u-off, .u-cursor-y.u-off, .u-cursor-pt.u-off {display: none;}
+
+/* Flight test viewer (build log). */
+.flight-viewer { margin-top: 2rem; padding: 1.25rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius, 14px); max-width: 60rem; }
+.flight-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
+.flight-bar label { font-weight: 600; display: flex; align-items: center; gap: 0.6rem; }
+.flight-bar select, .flight-bar button {
+  font: inherit; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 8px; padding: 0.35rem 0.7rem; cursor: pointer;
+}
+.flight-bar select { min-width: 9rem; font-weight: 600; }
+.flight-bar button:disabled { opacity: 0.4; cursor: default; }
+.flight-bar select:focus-visible, .flight-bar button:focus-visible { outline: 2px solid var(--kapton); outline-offset: 2px; }
+.flight-viewer video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; }
+.flight-readout { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin: 0.75rem 0 0.25rem; color: var(--muted); font-size: 0.95rem; min-height: 1.5em; }
+.flight-readout b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.flight-charts { display: grid; gap: 0.5rem; }
+.flight-chart h4 { margin: 0.75rem 0 0.1rem; font-size: 0.95rem; }
+.flight-chart .u-legend { font-size: 0.85rem; color: var(--muted); text-align: left; margin-top: 0.2rem; }
+.flight-chart .u-legend .u-value { color: var(--ink); font-variant-numeric: tabular-nums; }
+.flight-chart .u-select { background: rgba(242, 169, 0, 0.15); }
+.flight-chart .u-over { cursor: crosshair; }
+.flight-hint { color: var(--muted); font-size: 0.9rem; margin: 0.75rem 0 0; }
