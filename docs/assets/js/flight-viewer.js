@@ -208,8 +208,19 @@
   video.addEventListener("seeked", tick);
   video.addEventListener("timeupdate", function () { if (video.paused) tick(); });
 
-  var resizeTimer = 0;
-  new ResizeObserver(function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 150); }).observe(chartsEl);
+  // Redraw the graphs only when the width changes. (Their height changing is
+  // caused by drawing them, so reacting to it would rebuild them forever.)
+  var resizeTimer = 0, lastWidth = 0;
+  new ResizeObserver(function () {
+    var w = chartsEl.clientWidth;
+    if (w === lastWidth) return;
+    lastWidth = w;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (!plots.length) return build();
+      plots.forEach(function (p) { p.setSize({ width: w, height: 170 }); });
+    }, 150);
+  }).observe(chartsEl);
   new MutationObserver(build).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   // Open the flight named in the address (#ift-3), or the first one with data.
