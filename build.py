@@ -265,6 +265,21 @@ def lineup(_match):
     return "\n".join(out)
 
 
+# Links to other websites open in a new tab; links between pages of this site
+# stay in the same tab. Links that already say where they open are left alone.
+LINK = re.compile(r"<a\b([^>]*\bhref=\"([^\"]*)\"[^>]*)>", re.I)
+OWN_SITES = ("abhignay.com", "www.abhignay.com", "abhignay.github.io")
+
+
+def external_new_tab(match):
+    attrs, href = match.group(1), match.group(2)
+    m = re.match(r"https?://([^/:]+)", href, re.I)
+    if not m or m.group(1).lower() in OWN_SITES or re.search(r"\btarget=", attrs, re.I):
+        return match.group(0)
+    rel = "" if re.search(r"\brel=", attrs, re.I) else ' rel="noopener"'
+    return f'<a{attrs} target="_blank"{rel}>'
+
+
 def build():
     social = "\n".join(f'      <li><a href="{url}">{name}</a></li>' for name, url in SOCIAL)
     urls = []
@@ -299,8 +314,8 @@ def build():
             title=html.escape(meta["title"]),
             description=html.escape(meta["description"]),
             nav=nav,
-            body=body.strip(),
-            social=social,
+            body=LINK.sub(external_new_tab, body.strip()),
+            social=LINK.sub(external_new_tab, social),
             root=root,
             canonical=canonical,
             site=SITE,

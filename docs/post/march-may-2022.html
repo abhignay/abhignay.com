@@ -67,7 +67,7 @@
   </div>
   <div class="prose">
     <h2>Accomplishments in April 2022</h2>
-    <p>A lot of progress was made this month! Firstly I approached the flight software with a goal of finishing it. After shuffling between flash chip libraries yet again I landed on the final flash library - <a href="https://github.com/PaulStoffregen/SerialFlash">SerialFlash - Paul Stoffregen</a>. With that I finished the flash side of the entire data logging code (fig 4), then I moved on to the SD side! The previous flash library I was using (Adafruit SPIFlash) required me to use a specific SD library (SdFat), different from the one I was previously using (the regular SD library) . This context will be useful a little later on.</p>
+    <p>A lot of progress was made this month! Firstly I approached the flight software with a goal of finishing it. After shuffling between flash chip libraries yet again I landed on the final flash library - <a href="https://github.com/PaulStoffregen/SerialFlash" target="_blank" rel="noopener">SerialFlash - Paul Stoffregen</a>. With that I finished the flash side of the entire data logging code (fig 4), then I moved on to the SD side! The previous flash library I was using (Adafruit SPIFlash) required me to use a specific SD library (SdFat), different from the one I was previously using (the regular SD library) . This context will be useful a little later on.</p>
     <p>The way that the flash data is transferred to the SD Card is that the flash data is read and then copied to SD and then erased. The data dump function was messing with (like really messing with) the logged data. A lot of values were just blatantly wrong, and others were replaced with an NaN (fig 5), since I dumped the actual integers and floats (you can see how that might cause issues), that basically caused the bug. I tried using hexdump as well but the bug was still persistent, as a last ditch effort I switched from the SdFat driver to the regular SD driver and that seemed to fix it :)</p>
     <p>After the software side of TFAC was done I decided to move onto flight hardware. I quickly realized that TFAC had never flew on a rocket and it would be a really dumb move to have it control it’s first ever flight, so I redesigned the rocket to deploy parachutes via the motor ejection charge, and TFAC fly passive (fig 6). I also worked on redesigning and building the Avionics stack so it would be more space efficient (fig 7).</p>
   </div>
@@ -104,11 +104,11 @@
   <div class="wrap">
     <p>&copy; Abhigna Y</p>
     <ul>
-      <li><a href="https://github.com/abhignay">GitHub</a></li>
-      <li><a href="https://www.youtube.com/@abhignay">YouTube</a></li>
-      <li><a href="https://x.com/abhignayrk">X</a></li>
-      <li><a href="https://www.linkedin.com/in/abhigna-yerramreddikalva-97230231a/">LinkedIn</a></li>
-      <li><a href="https://www.flickr.com/photos/202569144@N06/">Flickr</a></li>
+      <li><a href="https://github.com/abhignay" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.youtube.com/@abhignay" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://x.com/abhignayrk" target="_blank" rel="noopener">X</a></li>
+      <li><a href="https://www.linkedin.com/in/abhigna-yerramreddikalva-97230231a/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.flickr.com/photos/202569144@N06/" target="_blank" rel="noopener">Flickr</a></li>
     </ul>
   </div>
 </footer>
