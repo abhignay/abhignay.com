@@ -21,7 +21,7 @@ nav: index
   </header>
 
   <div class="figs figs-1">
-    {{img hopper-v2.jpg | Hopper v2}}
+    {{img hopperv2.jpg | Hopper v2}}
   </div>
 
   <!-- Replace each "coming soon" paragraph with your text. Use <p> for paragraphs
@@ -47,7 +47,7 @@ nav: index
 
     <h2 id="structure">Structure</h2>
     <p>The core of the hopper is a hexagonal cage that holds the motors, with an upper and a lower bracket closing it off. Above the cage sits the upper assembly, which carries the electronics on three carbon fiber rods arranged in a triangle with 6 cm sides: two 8 mm rods at the front and a 6 mm rod at the back, all 500 mm long. They're held in place by a rod holder on the top bracket of the cage.</p>
-    <p>The first version of the upper assembly only used two rods. Adding the third made it far more rigid and less likely to snap in a crash. To make up for the extra weight, I thinned both cage brackets down to about 6.5 mm, from 10 mm on the lower bracket and 15 mm on the upper one. Most of the other parts, including the landing legs and the servo holders, are custom 3D printed. <mark class="todo">[Add: filament or printer used, if you want]</mark></p>
+    <p>The first version of the upper assembly only used two rods. Adding the third made it far more rigid and less likely to snap in a crash. To make up for the extra weight, I thinned both cage brackets down to about 6.5 mm, from 10 mm on the lower bracket and 15 mm on the upper one. Most of the other parts, including the landing legs and the servo holders, are custom 3D printed.</p>
 
     <h2 id="propulsion">Propulsion</h2>
     <p>The hopper flies on two brushless motors spinning in opposite directions so that their roll torques cancel out. My first attempt had the upper motor mounted upside down, which didn't cancel roll very well and only gave a little more thrust than a single motor. For v2 I switched to the traditional pancake stack, with one motor directly above the other. It cancels roll torque much better and gives 67% more thrust than a single motor. Each motor sits on a mount that bolts to the side brackets of the cage with three screws per side.</p>
@@ -87,11 +87,11 @@ nav: index
     <h3>Block 2: tethered flights</h3>
     <p>The tethered flights start hanging from a ceiling line and lift off it. Each round of flights uncovered a new problem:</p>
     <ul>
-      <li><strong>Spin before liftoff:</strong> the vehicle spun up to −125 °/s on the swivel during the startup ramp. I fixed it by running the roll loop during startup and using a constant 8% upper/lower motor split.</li>
+      <li><strong>Spin before liftoff:</strong> the vehicle spun up to -125 °/s on the swivel during the startup ramp. I fixed it by running the roll loop during startup and using a constant 8% upper/lower motor split.</li>
       <li><strong>A stiff rope pushing the mast:</strong> the twisted nylon line sprang into kinks as it went slack and pushed the top of the mast, giving a consistent lean. Switching to a limp braided cloth rope removed it.</li>
       <li><strong>Gains:</strong> raising the outer attitude gain from 2.5 to 3.5 reduced the lean, and a roll trim fix brought in-flight spin under 22 °/s.</li>
     </ul>
-    <p>The best of these flights held within 3° for over 3 seconds, and another held within 2° for 2.5 s. Every flight still ended the same way, though: with no position sensing, it drifted about a metre until the line caught the top of the mast and tipped it over. Shortening the tether so it only has about 15 cm of slack at hover kept the vehicle roughly in place, and in my best flight it held about 0.9 m within 5° for around 4 seconds. That flight ended when the short line, which had twisted as the vehicle turned during startup, unwound and spun it at up to 78 °/s. Next is holding the heading so the line can't twist, then an optical flow sensor for real position hold.</p>
+    <p>The best of these flights held within 3° for over 3 seconds, and another held within 2° for 2.5s. Every flight still ended the same way, though: with no position sensing, it drifted about a metre until the line caught the top of the mast and tipped it over. Shortening the tether so it only has about 15 cm of slack at hover kept the vehicle roughly in place, and in my best flight it held about 0.9 m within 5° for around 4 seconds. That flight ended when the short line, which had twisted as the vehicle turned during startup, unwound and spun it at up to 78 °/s. Next is holding the heading so the line can't twist, then an optical flow sensor for real position hold.</p>
 
     <p class="more">For how the hopper got here, see the <a href="hopper-build-log/index.html">build log</a>.</p>
   </div>
