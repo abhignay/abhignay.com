@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <script>
   // Pick the theme before the page draws, so it never flashes the wrong colours.
   (function () {
     var saved = null;
     try { saved = localStorage.getItem("theme"); } catch (e) {}
-    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var dark = saved === "dark";  // light unless the visitor chose dark
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
   })();
 </script>
@@ -32,13 +32,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="site-name" href="index.html">Abhigna Y</a>
+    <a class="site-name" href="./">Abhigna Y</a>
     <nav aria-label="Main">
-      <a href="index.html">Projects</a>
-      <a href="documents.html">Documents</a>
-      <a href="highlights.html">Highlights</a>
-      <a href="archive.html" aria-current="page">Archive</a>
-      <a href="contact.html">Contact</a>
+      <a href="./">Projects</a>
+      <a href="documents">Documents</a>
+      <a href="highlights">Highlights</a>
+      <a href="archive" aria-current="page">Archive</a>
+      <a href="contact">Contact</a>
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -58,9 +58,9 @@
     <!-- Placeholder projects. For each one: change the dates, name and description,
          put its picture in docs/assets/img/ under the name shown in the box,
          then (once the project has its own page) swap <div class="project placeholder">
-         for <a class="project" href="page-name.html"> and the closing </div> for </a>. -->
+         for <a class="project" href="page-name"> and the closing </div> for </a>. -->
     <li>
-      <a class="project" href="hopper-v15.html">
+      <a class="project" href="hopper-v15">
         <figure data-file="assets/img/archive-project-1.jpg" style="--r: 0.825; --w: 639px"><img src="assets/img/archive-project-1.jpg" alt="Hopper v1.5" loading="lazy" onerror="this.parentNode.classList.add('missing')"></figure>
         <div>
           <div class="when">November 2025 to Feb 2026</div>
@@ -70,7 +70,7 @@
       </a>
     </li>
     <li>
-      <a class="project" href="launch-control.html">
+      <a class="project" href="launch-control">
         <figure data-file="assets/img/archive-project-2.jpg" style="--r: 0.750; --w: 724px"><img src="assets/img/archive-project-2.jpg" alt="Launch Control System" loading="lazy" onerror="this.parentNode.classList.add('missing')"></figure>
         <div>
           <div class="when">Oct to Nov 2024</div>
@@ -80,7 +80,7 @@
       </a>
     </li>
     <li>
-      <a class="project" href="tvc-rockets.html">
+      <a class="project" href="tvc-rockets">
         <figure data-file="assets/img/archive-project-3.jpg" style="--r: 0.620; --w: 526px"><img src="assets/img/archive-project-3.jpg" alt="TVC Rockets" loading="lazy" onerror="this.parentNode.classList.add('missing')"></figure>
         <div>
           <div class="when">May to Dec 2024</div>
@@ -90,7 +90,7 @@
       </a>
     </li>
     <li>
-      <a class="project" href="launch-pad.html">
+      <a class="project" href="launch-pad">
         <figure data-file="assets/img/launchpad-cad.png" style="--r: 0.906; --w: 649px"><img src="assets/img/launchpad-cad.png" alt="CAD model of the launch pad" loading="lazy" onerror="this.parentNode.classList.add('missing')"></figure>
         <div>
           <div class="when">May 2022 to Jun 2022</div>
@@ -102,39 +102,39 @@
   </ul>
 
   <h2 id="dev-logs">Development Logs</h2>
-  <p class="prose">Monthly/Bi-Monthly Dev Logs, August 2021 - November 2025. Newer updates are in the <a href="hopper-build-log/index.html">hopper build log</a>.</p>
+  <p class="prose">Monthly/Bi-Monthly Dev Logs, August 2021 - November 2025. Newer updates are in the <a href="hopper-build-log/">hopper build log</a>.</p>
   <div class="table-scroll">
     <table class="logs">
       <thead>
         <tr><th scope="col">Log</th><th scope="col">Period</th><th scope="col">What happened</th></tr>
       </thead>
       <tbody>
-        <tr><td>26</td><td><a href="post/september-october-2025.html">August - November 2025</a></td><td>Upgraded the test stand to measure TVC vane deflection and motor thrust, and built a new control UI.</td></tr>
-        <tr><td>25</td><td><a href="post/june-july-2025.html">June - July 2025</a></td><td>Troubleshot a TFAC r3 board with a dead GNSS radio, then tested the motors on the load cell.</td></tr>
-        <tr><td>24</td><td><a href="post/april-may-2025.html">April - May 2025</a></td><td>Start of Lander v3: CAD finished, motors tested, hardware built.</td></tr>
-        <tr><td>23</td><td><a href="post/january-march-2025.html">January - March 2025</a></td><td>Lander CAD, thrust tube and air ducts, then a switch from the EDF to counter-rotating motors.</td></tr>
-        <tr><td>22</td><td><a href="post/november-december-2024.html">November - December 2024</a></td><td>Launch computers assembled and talking over radio. Moved on from guided rockets to an EDF hopper.</td></tr>
-        <tr><td>21</td><td><a href="post/september-october-2024.html">September - October 2024</a></td><td>Hardware for the TVC rocket, and the pad remote built into a real remote.</td></tr>
-        <tr><td>20</td><td><a href="post/june-august-2024.html">June - August 2024</a></td><td>Internship at Global Aerosports, a TVC mount, and a switch to a compliant mount.</td></tr>
-        <tr><td>19</td><td><a href="post/april-may-2024.html">April - May 2024</a></td><td>Air MK2 painted, Air MK2.1 built and painted, and the start of the TVC rocket project.</td></tr>
-        <tr><td>18</td><td><a href="post/january-march-2024.html">January - March 2024</a></td><td>Final Air MK1 tasks, two-way telemetry, and most of the Air MK2 build.</td></tr>
-        <tr><td>17</td><td><a href="post/november-december-2023.html">November - December 2023</a></td><td>ArduGame PCB assembled, then fins, fillets and paint on Air MK1.</td></tr>
-        <tr><td>16</td><td><a href="post/august-october-2023.html">August-October 2023</a></td><td>TFAC r3 boards assembled, Air MK1 forward section, and the first Arduboy clone designs.</td></tr>
-        <tr><td>15</td><td><a href="post/june-july-2023.html">June - July 2023</a></td><td>Third attempt at Air MK1, a blown-up TFAC, and TFAC r2.</td></tr>
-        <tr><td>14</td><td><a href="post/april-2023-may-2023.html">April 2023 - May 2023</a></td><td>Watch faces, five case revisions, and the name WatchPi.</td></tr>
-        <tr><td>13</td><td><a href="post/january-2023-march-2023.html">January 2023 - March 2023</a></td><td>Started a custom smartwatch project.</td></tr>
-        <tr><td>12</td><td><a href="post/november-2022.html">November 2022 - December 2022</a></td><td>RunCam mount, a redesigned avionics stack, and a simpler ground control UI.</td></tr>
-        <tr><td>11</td><td><a href="post/october-2022.html">October 2022</a></td><td>Ground control UI running, telemetry work, and a new avionics stack.</td></tr>
-        <tr><td>10</td><td><a href="post/september-2022.html">September 2022</a></td><td>Avionics stack assembled and the first ground control software UI.</td></tr>
-        <tr><td>9</td><td><a href="post/june-august-2022.html">June - August 2022</a></td><td>Telemetry radio and GNSS added, a barometer bug fixed, and TFAC r2 designed.</td></tr>
-        <tr><td>8</td><td><a href="post/march-may-2022.html">March - May 2022</a></td><td>Data logging finished, Air MK1 CAD, and a launch pad design.</td></tr>
-        <tr><td>7</td><td><a href="post/february-2022.html">February 2022</a></td><td>Most of TFAC's software written, plus Kalman filter testing.</td></tr>
-        <tr><td>6</td><td><a href="post/january-2022.html">January 2022</a></td><td>SPI flash working, the Kalman filter fixed, and an updated AltusAer simulation.</td></tr>
-        <tr><td>5</td><td><a href="post/december-2021.html">December 2021</a></td><td>A second TFAC assembled with a GPS pin mistake, and a first Kalman filter.</td></tr>
-        <tr><td>4</td><td><a href="post/november-2021.html">November 2021</a></td><td>First TFAC assembled, a barometer driver written, and a start on the Kalman filter.</td></tr>
-        <tr><td>3</td><td><a href="post/october-2021.html">October 2021</a></td><td>SAFAC didn't work, so TFAC was designed to be easier to solder.</td></tr>
-        <tr><td>2</td><td><a href="post/september-2021.html">September 2021</a></td><td>SAFAC ordered.</td></tr>
-        <tr><td>1</td><td><a href="post/august-2021.html">August 2021</a></td><td>SAFAC's layout finished, AltusAer fins made, and a CubeSat proof of concept started.</td></tr>
+        <tr><td>26</td><td><a href="post/september-october-2025">August - November 2025</a></td><td>Upgraded the test stand to measure TVC vane deflection and motor thrust, and built a new control UI.</td></tr>
+        <tr><td>25</td><td><a href="post/june-july-2025">June - July 2025</a></td><td>Troubleshot a TFAC r3 board with a dead GNSS radio, then tested the motors on the load cell.</td></tr>
+        <tr><td>24</td><td><a href="post/april-may-2025">April - May 2025</a></td><td>Start of Lander v3: CAD finished, motors tested, hardware built.</td></tr>
+        <tr><td>23</td><td><a href="post/january-march-2025">January - March 2025</a></td><td>Lander CAD, thrust tube and air ducts, then a switch from the EDF to counter-rotating motors.</td></tr>
+        <tr><td>22</td><td><a href="post/november-december-2024">November - December 2024</a></td><td>Launch computers assembled and talking over radio. Moved on from guided rockets to an EDF hopper.</td></tr>
+        <tr><td>21</td><td><a href="post/september-october-2024">September - October 2024</a></td><td>Hardware for the TVC rocket, and the pad remote built into a real remote.</td></tr>
+        <tr><td>20</td><td><a href="post/june-august-2024">June - August 2024</a></td><td>Internship at Global Aerosports, a TVC mount, and a switch to a compliant mount.</td></tr>
+        <tr><td>19</td><td><a href="post/april-may-2024">April - May 2024</a></td><td>Air MK2 painted, Air MK2.1 built and painted, and the start of the TVC rocket project.</td></tr>
+        <tr><td>18</td><td><a href="post/january-march-2024">January - March 2024</a></td><td>Final Air MK1 tasks, two-way telemetry, and most of the Air MK2 build.</td></tr>
+        <tr><td>17</td><td><a href="post/november-december-2023">November - December 2023</a></td><td>ArduGame PCB assembled, then fins, fillets and paint on Air MK1.</td></tr>
+        <tr><td>16</td><td><a href="post/august-october-2023">August-October 2023</a></td><td>TFAC r3 boards assembled, Air MK1 forward section, and the first Arduboy clone designs.</td></tr>
+        <tr><td>15</td><td><a href="post/june-july-2023">June - July 2023</a></td><td>Third attempt at Air MK1, a blown-up TFAC, and TFAC r2.</td></tr>
+        <tr><td>14</td><td><a href="post/april-2023-may-2023">April 2023 - May 2023</a></td><td>Watch faces, five case revisions, and the name WatchPi.</td></tr>
+        <tr><td>13</td><td><a href="post/january-2023-march-2023">January 2023 - March 2023</a></td><td>Started a custom smartwatch project.</td></tr>
+        <tr><td>12</td><td><a href="post/november-2022">November 2022 - December 2022</a></td><td>RunCam mount, a redesigned avionics stack, and a simpler ground control UI.</td></tr>
+        <tr><td>11</td><td><a href="post/october-2022">October 2022</a></td><td>Ground control UI running, telemetry work, and a new avionics stack.</td></tr>
+        <tr><td>10</td><td><a href="post/september-2022">September 2022</a></td><td>Avionics stack assembled and the first ground control software UI.</td></tr>
+        <tr><td>9</td><td><a href="post/june-august-2022">June - August 2022</a></td><td>Telemetry radio and GNSS added, a barometer bug fixed, and TFAC r2 designed.</td></tr>
+        <tr><td>8</td><td><a href="post/march-may-2022">March - May 2022</a></td><td>Data logging finished, Air MK1 CAD, and a launch pad design.</td></tr>
+        <tr><td>7</td><td><a href="post/february-2022">February 2022</a></td><td>Most of TFAC's software written, plus Kalman filter testing.</td></tr>
+        <tr><td>6</td><td><a href="post/january-2022">January 2022</a></td><td>SPI flash working, the Kalman filter fixed, and an updated AltusAer simulation.</td></tr>
+        <tr><td>5</td><td><a href="post/december-2021">December 2021</a></td><td>A second TFAC assembled with a GPS pin mistake, and a first Kalman filter.</td></tr>
+        <tr><td>4</td><td><a href="post/november-2021">November 2021</a></td><td>First TFAC assembled, a barometer driver written, and a start on the Kalman filter.</td></tr>
+        <tr><td>3</td><td><a href="post/october-2021">October 2021</a></td><td>SAFAC didn't work, so TFAC was designed to be easier to solder.</td></tr>
+        <tr><td>2</td><td><a href="post/september-2021">September 2021</a></td><td>SAFAC ordered.</td></tr>
+        <tr><td>1</td><td><a href="post/august-2021">August 2021</a></td><td>SAFAC's layout finished, AltusAer fins made, and a CubeSat proof of concept started.</td></tr>
       </tbody>
     </table>
   </div>

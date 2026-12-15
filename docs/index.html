@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <script>
   // Pick the theme before the page draws, so it never flashes the wrong colours.
   (function () {
     var saved = null;
     try { saved = localStorage.getItem("theme"); } catch (e) {}
-    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var dark = saved === "dark";  // light unless the visitor chose dark
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
   })();
 </script>
@@ -32,13 +32,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="site-name" href="index.html">Abhigna Y</a>
+    <a class="site-name" href="./">Abhigna Y</a>
     <nav aria-label="Main">
-      <a href="index.html" aria-current="page">Projects</a>
-      <a href="documents.html">Documents</a>
-      <a href="highlights.html">Highlights</a>
-      <a href="archive.html">Archive</a>
-      <a href="contact.html">Contact</a>
+      <a href="./" aria-current="page">Projects</a>
+      <a href="documents">Documents</a>
+      <a href="highlights">Highlights</a>
+      <a href="archive">Archive</a>
+      <a href="contact">Contact</a>
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -78,13 +78,13 @@
 
     <div class="feature-text">
       <div class="when">Jan 2025 to now <span class="status">In progress</span></div>
-      <h2 id="feature-title"><a href="tvc-hopper.html">TVC Hopper</a></h2>
+      <h2 id="feature-title"><a href="tvc-hopper">TVC Hopper</a></h2>
       <p>An autonomous electric motor-based Vertical Takeoff and Vertical Landing Vehicle</p>
       <ul class="feature-links">
-        <li><a href="hopperv2.html">Hopper v2</a> The latest revision of the hopper.</li>
-        <li><a href="hopper-build-log/index.html">Build log</a> Updates as the hopper comes together, newest first.</li>
-        <li><a href="hopperv1.html">Hopper v1</a> The 1st revision of the vehicle powered by an EDF</li>
-        <li><a href="teststand.html">Test Stand</a> Stand used to measure motor thrust and vane deflection side forces</li>
+        <li><a href="hopperv2">Hopper v2</a> The latest revision of the hopper.</li>
+        <li><a href="hopper-build-log/">Build log</a> Updates as the hopper comes together, newest first.</li>
+        <li><a href="hopperv1">Hopper v1</a> The 1st revision of the vehicle powered by an EDF</li>
+        <li><a href="teststand">Test Stand</a> Stand used to measure motor thrust and vane deflection side forces</li>
       </ul>
     </div>
   </section>
@@ -92,7 +92,7 @@
   <h2>Projects</h2>
   <ul class="projects">
     <li>
-      <a class="project" href="rocket.html">
+      <a class="project" href="rocket">
         <figure data-file="assets/img/home-rockets.jpg" style="--r: 0.750; --w: 718px"><img src="assets/img/home-rockets.jpg" alt="Advanced Model Rockets" loading="lazy" onerror="this.parentNode.classList.add('missing')"></figure>
         <div>
           <div class="when">Mar 2020 to now <span class="status">In progress</span></div>
@@ -102,7 +102,7 @@
       </a>
     </li>
     <li>
-      <a class="project" href="watchpi.html">
+      <a class="project" href="watchpi">
         <figure data-file="assets/img/home-watchpi.jpg" style="--r: 1.328; --w: 1283px"><img src="assets/img/home-watchpi.jpg" alt="WatchPi" loading="lazy" onerror="this.parentNode.classList.add('missing')"></figure>
         <div>
           <div class="when">Feb to May 2023</div>
@@ -112,7 +112,7 @@
       </a>
     </li>
     <li>
-      <a class="project" href="ardugame.html">
+      <a class="project" href="ardugame">
         <figure data-file="assets/img/home-ardugame.png" style="--r: 1.693; --w: 1178px"><img src="assets/img/home-ardugame.png" alt="ArduGame" loading="lazy" onerror="this.parentNode.classList.add('missing')"></figure>
         <div>
           <div class="when">Sep to Nov 2023</div>
@@ -122,7 +122,7 @@
       </a>
     </li>
   </ul>
-  <p class="more">More projects and the old dev logs are in the <a href="archive.html">Archive</a>.</p>
+  <p class="more">More projects and the old dev logs are in the <a href="archive">Archive</a>.</p>
 </div>
 <script type="module" src="assets/js/hopper-viewer.js"></script>
 </main>

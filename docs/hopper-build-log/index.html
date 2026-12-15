@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <script>
   // Pick the theme before the page draws, so it never flashes the wrong colours.
   (function () {
     var saved = null;
     try { saved = localStorage.getItem("theme"); } catch (e) {}
-    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var dark = saved === "dark";  // light unless the visitor chose dark
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
   })();
 </script>
@@ -32,13 +32,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="site-name" href="../index.html">Abhigna Y</a>
+    <a class="site-name" href="../">Abhigna Y</a>
     <nav aria-label="Main">
-      <a href="../index.html" aria-current="page">Projects</a>
-      <a href="../documents.html">Documents</a>
-      <a href="../highlights.html">Highlights</a>
-      <a href="../archive.html">Archive</a>
-      <a href="../contact.html">Contact</a>
+      <a href="../" aria-current="page">Projects</a>
+      <a href="../documents">Documents</a>
+      <a href="../highlights">Highlights</a>
+      <a href="../archive">Archive</a>
+      <a href="../contact">Contact</a>
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -49,9 +49,9 @@
 <main id="main">
 <div class="wrap">
   <header class="page-head">
-    <a class="back" href="../tvc-hopper.html">TVC Hopper</a>
+    <a class="back" href="../tvc-hopper">TVC Hopper</a>
     <h1>Build log</h1>
-    <p class="lede">Updates as the hopper comes together, reverse chronological order. For what the vehicle is, see the <a href="../hopperv2.html">Hopper v2 write-up</a>.</p>
+    <p class="lede">Updates as the hopper comes together, reverse chronological order. For what the vehicle is, see the <a href="../hopperv2">Hopper v2 write-up</a>.</p>
   </header>
 
   <!-- One row per entry, newest at the top. To post an entry:
@@ -66,14 +66,14 @@
         <tr><th scope="col">Date</th><th scope="col">Entry</th><th scope="col">What happened</th></tr>
       </thead>
       <tbody>
-        <tr><td>November 26th 2026</td><td><a href="entry-3.html">Build log entry 3</a></td><td>Falling with style.</td></tr>
-        <tr><td>November 19th 2026</td><td><a href="entry-2.html">Build log entry 2</a></td><td>Updates to telemetry and software and simulations galore.</td></tr>
-        <tr><td>September 24th 2026</td><td><a href="entry-1.html">Build log entry 1</a></td><td>Revamping propulsion stack and vehicle hardware, characterizing motor thrust and vane side force.</td></tr>
+        <tr><td>November 26th 2026</td><td><a href="entry-3">Build log entry 3</a></td><td>Falling with style.</td></tr>
+        <tr><td>November 19th 2026</td><td><a href="entry-2">Build log entry 2</a></td><td>Updates to telemetry and software and simulations galore.</td></tr>
+        <tr><td>September 24th 2026</td><td><a href="entry-1">Build log entry 1</a></td><td>Revamping propulsion stack and vehicle hardware, characterizing motor thrust and vane side force.</td></tr>
       </tbody>
     </table>
   </div>
 
-  <p class="more">Earlier hopper progress is in Dev Logs <a href="../post/november-december-2024.html">22</a>, <a href="../post/january-march-2025.html">23</a>, <a href="../post/april-may-2025.html">24</a>, <a href="../post/june-july-2025.html">25</a> and <a href="../post/september-october-2025.html">26</a>, in the <a href="../archive.html#dev-logs">Archive</a>.</p>
+  <p class="more">Earlier hopper progress is in Dev Logs <a href="../post/november-december-2024">22</a>, <a href="../post/january-march-2025">23</a>, <a href="../post/april-may-2025">24</a>, <a href="../post/june-july-2025">25</a> and <a href="../post/september-october-2025">26</a>, in the <a href="../archive#dev-logs">Archive</a>.</p>
 </div>
 </main>
 <footer class="site-footer">

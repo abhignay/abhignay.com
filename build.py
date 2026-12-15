@@ -47,13 +47,13 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <script>
   // Pick the theme before the page draws, so it never flashes the wrong colours.
   (function () {{
     var saved = null;
     try {{ saved = localStorage.getItem("theme"); }} catch (e) {{}}
-    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var dark = saved === "dark";  // light unless the visitor chose dark
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
   }})();
 </script>
@@ -280,6 +280,21 @@ def external_new_tab(match):
     return f'<a{attrs} target="_blank"{rel}>'
 
 
+# Links between pages of this site drop ".html" (GitHub Pages serves /rocket from
+# rocket.html), and "index.html" becomes its folder: index.html -> ./,
+# ../index.html -> ../, hopper-build-log/index.html -> hopper-build-log/.
+PAGE_LINK = re.compile(r'(href=")(?![a-z]+:|#|/)([^"#?]*?)\.html([#?][^"]*)?"', re.I)
+
+
+def clean_link(match):
+    start, path, rest = match.group(1), match.group(2), match.group(3) or ""
+    if path == "index":
+        path = "./"
+    elif path.endswith("/index"):
+        path = path[: -len("index")]
+    return f'{start}{path}{rest}"'
+
+
 def build():
     social = "\n".join(f'      <li><a href="{url}">{name}</a></li>' for name, url in SOCIAL)
     urls = []
@@ -323,6 +338,7 @@ def build():
         )
         dest = OUT / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
+        page = PAGE_LINK.sub(clean_link, page)
         dest.write_text(page, encoding="utf-8")
         print("built", rel)
     sitemap = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)

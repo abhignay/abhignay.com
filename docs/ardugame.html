@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <script>
   // Pick the theme before the page draws, so it never flashes the wrong colours.
   (function () {
     var saved = null;
     try { saved = localStorage.getItem("theme"); } catch (e) {}
-    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var dark = saved === "dark";  // light unless the visitor chose dark
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
   })();
 </script>
@@ -32,13 +32,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="site-name" href="index.html">Abhigna Y</a>
+    <a class="site-name" href="./">Abhigna Y</a>
     <nav aria-label="Main">
-      <a href="index.html" aria-current="page">Projects</a>
-      <a href="documents.html">Documents</a>
-      <a href="highlights.html">Highlights</a>
-      <a href="archive.html">Archive</a>
-      <a href="contact.html">Contact</a>
+      <a href="./" aria-current="page">Projects</a>
+      <a href="documents">Documents</a>
+      <a href="highlights">Highlights</a>
+      <a href="archive">Archive</a>
+      <a href="contact">Contact</a>
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -49,7 +49,7 @@
 <main id="main">
 <div class="wrap">
   <header class="page-head">
-    <a class="back" href="index.html">All projects</a>
+    <a class="back" href="./">All projects</a>
     <h1>ArduGame</h1>
     <p class="lede">An <a href="https://www.arduboy.com/" target="_blank" rel="noopener">Arduboy</a> clone</p>
     <p class="when">September 2023 - November 2023</p>
@@ -67,7 +67,7 @@
     <p>After a while of playing on the very janky albeit cool-looking protoboard I decided to make a PCB for it, it would look cleaner, cooler, and would be more portable. I didn't want to spend too much time designing the PCB so I decided to use through-hole components instead of SMD components. The through-hole components made the board a little bigger but it came with the added benefit of being more comfortable to hold.</p>
 
     <h2>Designing the PCB</h2>
-    <p>Even though I'd made my own Arduboy and had a fairly good understanding of the hardware I didn't get the idea that the whole Arduboy ecosystem was mainly made for AVR microcontrollers, and so I decided to use an <a href="https://www.waveshare.com/wiki/RP2040-Zero" target="_blank" rel="noopener">RP2040 Zero</a> as the microcontroller in my first revision ArduGame board. I had some experience using the RP2040 from my previous <a href="watchpi.html">WatchPi</a> project and I wanted to try out something new. Along with the RP2040 Zero, I used a TP4056 battery charging module so I could use a LiPo to power the system safely along with a little 16MB flash chip which would store a couple 100 games on my Arduboy clone instead of just one</p>
+    <p>Even though I'd made my own Arduboy and had a fairly good understanding of the hardware I didn't get the idea that the whole Arduboy ecosystem was mainly made for AVR microcontrollers, and so I decided to use an <a href="https://www.waveshare.com/wiki/RP2040-Zero" target="_blank" rel="noopener">RP2040 Zero</a> as the microcontroller in my first revision ArduGame board. I had some experience using the RP2040 from my previous <a href="watchpi">WatchPi</a> project and I wanted to try out something new. Along with the RP2040 Zero, I used a TP4056 battery charging module so I could use a LiPo to power the system safely along with a little 16MB flash chip which would store a couple 100 games on my Arduboy clone instead of just one</p>
   </div>
   <div class="figs figs-1">
     <figure data-file="assets/img/ardugame-r1.jpg" style="--r: 2.495; --w: 1649px"><img src="assets/img/ardugame-r1.jpg" alt="First revision ArduGame PCB" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>First Revision ArduGame PCB</figcaption></figure>

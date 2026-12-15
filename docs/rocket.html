@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <script>
   // Pick the theme before the page draws, so it never flashes the wrong colours.
   (function () {
     var saved = null;
     try { saved = localStorage.getItem("theme"); } catch (e) {}
-    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var dark = saved === "dark";  // light unless the visitor chose dark
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
   })();
 </script>
@@ -32,13 +32,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="site-name" href="index.html">Abhigna Y</a>
+    <a class="site-name" href="./">Abhigna Y</a>
     <nav aria-label="Main">
-      <a href="index.html" aria-current="page">Projects</a>
-      <a href="documents.html">Documents</a>
-      <a href="highlights.html">Highlights</a>
-      <a href="archive.html">Archive</a>
-      <a href="contact.html">Contact</a>
+      <a href="./" aria-current="page">Projects</a>
+      <a href="documents">Documents</a>
+      <a href="highlights">Highlights</a>
+      <a href="archive">Archive</a>
+      <a href="contact">Contact</a>
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -49,7 +49,7 @@
 <main id="main">
 <div class="wrap">
   <header class="page-head">
-    <a class="back" href="index.html">All projects</a>
+    <a class="back" href="./">All projects</a>
     <h1>Advanced Model Rockets</h1>
     <p class="lede">Similar to rockets in the real space industry, model rockets require the smooth integration of several subsystems. Here is an overview of some of the subsystems I've worked on.</p>
     <p class="when">March 2020 - Present <span class="status">In progress</span></p>
@@ -58,14 +58,14 @@
   <ul class="parts">
     <li>
       <div>
-        <h2><a href="avionics.html">Avionics</a></h2>
+        <h2><a href="avionics">Avionics</a></h2>
         <p>Flight computers that I've designed and built to fly on and control rockets</p>
       </div>
       <figure data-file="assets/img/rocket-overview.jpg" style="--r: 1.334; --w: 1291px"><img src="assets/img/rocket-overview.jpg" alt="A flight computer" loading="lazy" onerror="this.parentNode.classList.add('missing')"></figure>
     </li>
     <li>
       <div>
-        <h2><a href="rockets.html">Rockets</a></h2>
+        <h2><a href="rockets">Rockets</a></h2>
         <p>All the rockets that I've designed/built</p>
       </div>
       <figure data-file="assets/img/avionics-overview.jpg" style="--r: 0.750; --w: 3024px"><img src="assets/img/avionics-overview.jpg" alt="A model rocket" loading="lazy" onerror="this.parentNode.classList.add('missing')"></figure>

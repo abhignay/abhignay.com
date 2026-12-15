@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <script>
   // Pick the theme before the page draws, so it never flashes the wrong colours.
   (function () {
     var saved = null;
     try { saved = localStorage.getItem("theme"); } catch (e) {}
-    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var dark = saved === "dark";  // light unless the visitor chose dark
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
   })();
 </script>
@@ -32,13 +32,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="site-name" href="index.html">Abhigna Y</a>
+    <a class="site-name" href="./">Abhigna Y</a>
     <nav aria-label="Main">
-      <a href="index.html" aria-current="page">Projects</a>
-      <a href="documents.html">Documents</a>
-      <a href="highlights.html">Highlights</a>
-      <a href="archive.html">Archive</a>
-      <a href="contact.html">Contact</a>
+      <a href="./" aria-current="page">Projects</a>
+      <a href="documents">Documents</a>
+      <a href="highlights">Highlights</a>
+      <a href="archive">Archive</a>
+      <a href="contact">Contact</a>
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -49,7 +49,7 @@
 <main id="main">
 <div class="wrap">
   <header class="page-head">
-    <a class="back" href="tvc-hopper.html">TVC Hopper</a>
+    <a class="back" href="tvc-hopper">TVC Hopper</a>
     <h1>Hopper v1</h1>
     <p class="lede">The 1st revision of the vehicle powered by an EDF</p>
   </header>
@@ -62,7 +62,7 @@
        Use <h2> for section headings and <p> for paragraphs. -->
   <div class="prose">
     <p class="placeholder">Write-up coming soon.</p>
-    <p>Until then, the EDF-powered hopper is covered in Dev Logs <a href="post/november-december-2024.html">22</a> and <a href="post/january-march-2025.html">23</a>.</p>
+    <p>Until then, the EDF-powered hopper is covered in Dev Logs <a href="post/november-december-2024">22</a> and <a href="post/january-march-2025">23</a>.</p>
   </div>
 </div>
 </main>
