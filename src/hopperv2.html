@@ -1,12 +1,12 @@
 title: Hopper v2 | Abhigna Y
-description: The latest revision of the TVC hopper.
+description: Hopper v2, a counter-rotating brushless motor hopper steered by four jet vanes, flown by my TFAC flight computer.
 nav: index
 ---
 <div class="wrap">
   <header class="page-head">
     <a class="back" href="tvc-hopper.html">TVC Hopper</a>
     <h1>Hopper v2</h1>
-    <p class="lede">The latest revision of the hopper.</p>
+    <p class="lede">A counter-rotating brushless motor hopper, steered by four vanes in its airflow.</p>
     <!-- Contents list. Each link jumps to the <h2> with the matching id below.
          Add, remove or rename sections freely; keep the id and the #link the same. -->
     <p class="jump">
@@ -31,25 +31,67 @@ nav: index
        Videos: {{video file.mp4 | caption}} -->
   <div class="prose">
     <h2 id="overview">Overview</h2>
-    <p class="placeholder">Write-up coming soon.</p>
+    <p>Hopper v2 is the second version of my thrust vectored hopper. It's a vertical takeoff and vertical landing vehicle that lifts itself with two counter-rotating brushless motors and steers with four servo-driven vanes sitting in the motors' airflow. Where Hopper v1 was built around an EDF, v2 moves to a stacked pair of propellers for more thrust and better roll torque cancellation, a stiffer carbon fiber frame, and a control system I designed and tuned in Simulink before flying.</p>
+    <p>The goal of the hopper is simple: take off, hold a steady hover, and land on its own. It's how I'm learning control systems hands-on, as a step towards my bigger rocketry goals.</p>
+
+    <h3>At a glance</h3>
+    <ul>
+      <li><strong>Mass:</strong> 1.7 kg</li>
+      <li><strong>Propulsion:</strong> two Emax ECO II 2807 1300KV brushless motors in a stacked, counter rotating ("pancake") layout with individual 80A ESCs</li>
+      <li><strong>Steering:</strong> four jet vanes in a cross layout (X+, X-, Y+, Y-), each on its own servo, ±30° range</li>
+      <li><strong>Flight computer:</strong> TFAC, my custom flight computer</li>
+      <li><strong>Sensors:</strong> BMI088 IMU for attitude, TF-Luna LiDAR for altitude, PWM3901 optical flow sensor for XY position</li>
+      <li><strong>Hover:</strong> about 0.5 m altitude at 68 to 70% throttle</li>
+      <li><strong>Power:</strong> 1500mAh 6s LiPo</li>
+    </ul>
 
     <h2 id="structure">Structure</h2>
-    <p class="placeholder">Coming soon.</p>
+    <p>The core of the hopper is a hexagonal cage that holds the motors, with an upper and a lower bracket closing it off. Above the cage sits the upper assembly, which carries the electronics on three carbon fiber rods arranged in a triangle with 6 cm sides: two 8 mm rods at the front and a 6 mm rod at the back, all 500 mm long. They're held in place by a rod holder on the top bracket of the cage.</p>
+    <p>The first version of the upper assembly only used two rods. Adding the third made it far more rigid and less likely to snap in a crash. To make up for the extra weight, I thinned both cage brackets down to about 6.5 mm, from 10 mm on the lower bracket and 15 mm on the upper one. Most of the other parts, including the landing legs and the servo holders, are custom 3D printed. <mark class="todo">[Add: filament or printer used, if you want]</mark></p>
 
     <h2 id="propulsion">Propulsion</h2>
-    <p class="placeholder">Coming soon.</p>
+    <p>The hopper flies on two brushless motors spinning in opposite directions so that their roll torques cancel out. My first attempt had the upper motor mounted upside down, which didn't cancel roll very well and only gave a little more thrust than a single motor. For v2 I switched to the traditional pancake stack, with one motor directly above the other. It cancels roll torque much better and gives 67% more thrust than a single motor. Each motor sits on a mount that bolts to the side brackets of the cage with three screws per side.</p>
+    <p>On the test stand I measured the thrust of each motor on its own and of both together, in 10% throttle steps from 0 to 100%. From the same data I measured the delay between sending a throttle command and the motor actually reaching it. The hopper hovers at around 68 to 70% throttle. Because the vanes sit in the airflow and cost some thrust, the hover feedforward ended up at 17.5 N, a little above the hopper's 16.7 N weight.</p>
 
     <h2 id="tvc">Thrust vector control</h2>
-    <p class="placeholder">Coming soon.</p>
+    <p>Instead of gimballing the motors, the hopper steers by deflecting its own airflow. Four vanes sit below the propellers in a cross pattern, each driven by its own servo. Tilting a pair of opposite vanes pushes the airflow sideways and creates a side force that tips the hopper in pitch or yaw, and turning all four together twists the airflow to control roll.</p>
+    <p>To know how much force a given deflection makes, I put the vanes on the test stand with a load cell and stepped them from 0 to 45° in 3° increments. I fitted the results with a third-order polynomial, which gives the simulation and the flight software a continuous map from vane angle to side force. In flight the vanes are limited to ±30°.</p>
 
     <h2 id="avionics">Avionics</h2>
-    <p class="placeholder">Coming soon.</p>
+    <p>The hopper is flown by TFAC, my custom flight computer. It estimates the vehicle's orientation from its IMU and measures altitude with a downward-facing LiDAR. I skipped the barometer because it was too noisy at these heights, and the GNSS is saved for the position controller later on. During a flight TFAC logs data to its flash chip, then moves it to an SD card once the hopper has landed.</p>
+    <p>Telemetry runs on a separate board. When TFAC sent and received telemetry itself, the radio code kept blocking the control loop, so I repurposed my Pad Beacon computer as a dedicated telemetry board. TFAC hands it packets over I2C, and Pad Beacon sends them down to the ground station, which is my Liftoff Logic board from an earlier TVC rocket project. Splitting it up also doubled the telemetry rate from 2.5 Hz to 5 Hz, and I'm aiming for 10 Hz next.</p>
 
     <h2 id="software">Software and control</h2>
-    <p class="placeholder">Coming soon.</p>
+    <p>Before flying, I modelled the hopper in Simulink with a 6DOF quaternion block for the dynamics, using the thrust and vane polynomials from the test stand. The controller is a cascaded PID, with loops for roll, pitch, yaw and altitude. I tuned it with closed-loop Ziegler-Nichols and a lot of trial and error. For now this is only the hover controller; position control comes next.</p>
+    <p>The flight itself is run by a state machine:</p>
+    <ul>
+      <li><strong>Init:</strong> initialize and debias all sensors.</li>
+      <li><strong>Idle:</strong> the hopper beeps and blinks green while it waits for a liftoff command from the ground station.</li>
+      <li><strong>Motor startup:</strong> the motors hold 40% throttle for 3 seconds.</li>
+      <li><strong>Takeoff:</strong> the hopper raises itself to a hover altitude of 0.5m.</li>
+      <li><strong>Hover:</strong> the hopper holds its altitude and attitude for about 10 seconds.</li>
+      <li><strong>End of hover:</strong> the indicator LED changes colour to warn that the hover is ending in 2 seconds.</li>
+      <li><strong>Descent and landed:</strong> the motors shut off, and once the hopper is back on the ground its data is moved to the SD card.</li>
+    </ul>
+    <p>An abort can be triggered at any time, either from a button in the ground software or automatically if the hopper tilts past 35° in pitch or yaw. Aborting cuts the motors straight away and saves the data.</p>
+    <p>One lesson from the first flights was a mismatch of reference frames. The angle errors were calculated in the inertial frame while the vane mixer works in the body frame, so once the hopper rolled, pitch and yaw corrections went the wrong way. Converting the errors into the body frame fixed that.</p>
 
     <h2 id="testing">Testing</h2>
-    <p class="placeholder">Coming soon.</p>
+    <p>Before the hopper flew freely, I ran it on a test stand to measure motor thrust and vane side forces, then did a few characterization flights to check that every axis responded the right way. After that came eight integrated flight tests. In each one I lift the hopper to 0.5 m during motor startup, let go once it reaches hover throttle, and only step in if it's about to tip over or hit something.</p>
+    <h3>Block 1: first flight tests</h3>
+    <p>Over those flights I added trims to counter the hopper's natural lean, moved the angle errors into the body frame, raised the hover feedforward and widened the vane range. By IFT 6 the hopper needed almost no help: its spin rate dropped from 51 °/s to 29 °/s and it held 0.49 m much more steadily. IFT 7 ended with the hopper flying into my door, and after a quick patch-up IFT 8 broke a landing leg and two servo holders, which brought Hopper Block 1 to an end. All eight flights, with video and flight data, are in <a href="hopper-build-log/entry-3.html">build log entry 3</a>.</p>
+        <h3>Block 2: untethered flights</h3>
+    <p>The untethered flights were short hops from the floor, testing a full takeoff, hover and landing sequence. The first showed that the TF-Luna LiDAR can't be trusted below about 20 cm: its reading froze near the floor, the altitude loop kept adding thrust, and the vehicle overshot to about 1.07 m. I wrote a landing sequence that doesn't rely on the LiDAR near the floor: a fixed 63% descent throttle, with the motors cutting when the floor reading drops below 10 cm, after a 2.5 s timeout, or immediately if it tips past 20°. It cut cleanly on the floor reading in flight.</p>
+    <p>The hops also showed how messy the air is near the floor. With trims tuned at altitude, one hop held within about 4° for its first 2 s. But when I retuned the trims for the floor, it stayed within 2° up to about 0.3 m and then leaned 18° the other way as it climbed out of ground effect. With no position sensing, it also drifted about half a metre in 2 s. Since longer untethered flights weren't safe indoors, I moved back to the tether.</p>
+
+    <h3>Block 2: tethered flights</h3>
+    <p>The tethered flights start hanging from a ceiling line and lift off it. Each round of flights uncovered a new problem:</p>
+    <ul>
+      <li><strong>Spin before liftoff:</strong> the vehicle spun up to −125 °/s on the swivel during the startup ramp. I fixed it by running the roll loop during startup and using a constant 8% upper/lower motor split.</li>
+      <li><strong>A stiff rope pushing the mast:</strong> the twisted nylon line sprang into kinks as it went slack and pushed the top of the mast, giving a consistent lean. Switching to a limp braided cloth rope removed it.</li>
+      <li><strong>Gains:</strong> raising the outer attitude gain from 2.5 to 3.5 reduced the lean, and a roll trim fix brought in-flight spin under 22 °/s.</li>
+    </ul>
+    <p>The best of these flights held within 3° for over 3 seconds, and another held within 2° for 2.5 s. Every flight still ended the same way, though: with no position sensing, it drifted about a metre until the line caught the top of the mast and tipped it over. Shortening the tether so it only has about 15 cm of slack at hover kept the vehicle roughly in place, and in my best flight it held about 0.9 m within 5° for around 4 seconds. That flight ended when the short line, which had twisted as the vehicle turned during startup, unwound and spun it at up to 78 °/s. Next is holding the heading so the line can't twist, then an optical flow sensor for real position hold.</p>
 
     <p class="more">For how the hopper got here, see the <a href="hopper-build-log/index.html">build log</a>.</p>
   </div>
