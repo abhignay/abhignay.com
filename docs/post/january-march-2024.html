@@ -68,7 +68,7 @@
     <figure data-file="assets/img/log18-3.jpg" style="--r: 1.857; --w: 2048px"><img src="../assets/img/log18-3.jpg" alt="Working GNSS radio!" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 3 - Working GNSS radio!</figcaption></figure>
   </div>
   <div class="prose">
-    <p>Another cool thing I did this month is a make a PCB assembly montage of TFAC. It was my first time doing something like this, and I learned a lot about recording your projects and editing videos. Here's the link to the video - <a href="https://youtu.be/mceE_PpdT4M" target="_blank" rel="noopener">https://youtu.be/mceE_PpdT4M</a></p>
+    <p>Another cool thing I did this month was make a PCB assembly montage of TFAC. It was my first time doing something like this, and I learned a lot about recording your projects and editing videos. Here's the link to the video - <a href="https://youtu.be/mceE_PpdT4M" target="_blank" rel="noopener">https://youtu.be/mceE_PpdT4M</a></p>
     <p>After all that hardware stuff, it was time to work on TFAC's flight software. I was having some issues with transmitting packets; what I did to fix this is increase the Air Data Rate, and change my data packetizing library (fig 5, 6).</p>
   </div>
   <div class="figs figs-3">
@@ -84,26 +84,26 @@
   </div>
   <div class="prose">
     <h2>Project Update - February 2024</h2>
-    <p>Sooooooooo I messed up soldering the new TFAC r3 board (figs 8, 9). I didn't inspect the board well enough after soldering and so I didn't catch the fact that one of the load switches was bridged. When I powered the board with a 3s LiPo and commanded that load cell to turn ON, I heard a loud pop and was greeted with the unpleasent site of a hole in my load cell :/</p>
+    <p>Sooooooooo I messed up soldering the new TFAC r3 board (figs 8, 9). I didn't inspect the board well enough after soldering and so I didn't catch the fact that one of the load switches was bridged. When I powered the board with a 3s LiPo and commanded that load cell to turn ON, I heard a loud pop and was greeted with the unpleasant sight of a hole in my load cell :/</p>
   </div>
   <div class="figs figs-2">
     <figure data-file="assets/img/log18-7.jpg" style="--r: 1.136; --w: 950px"><img src="../assets/img/log18-7.jpg" alt="One good load cell, one very stressed load cell" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 8 - One good load cell, one very stressed load cell</figcaption></figure>
     <figure data-file="assets/img/log18-8.jpg" style="--r: 1.350; --w: 1415px"><img src="../assets/img/log18-8.jpg" alt="Load Cell &quot;Popped&quot;, Circa Feb &#x27;24" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 9 - Load Cell "Popped", Circa Feb '24</figcaption></figure>
   </div>
   <div class="prose">
-    <p>After that unpleasent event, I was met with another unpleasent event! This time my barometer started acting up (fig 10), or rather down. Whenever a telemetry packet is sent there's a change in the read interval for the baro which causes a change in the measured pressure. To fix this I played around with the ADR and UART rate until it was resolved.</p>
+    <p>After that unpleasant event, I was met with another unpleasant event! This time my barometer started acting up (fig 10), or rather down. Whenever a telemetry packet is sent there's a change in the read interval for the baro which causes a change in the measured pressure. To fix this I played around with the ADR and UART rate until it was resolved.</p>
   </div>
   <div class="figs figs-1">
     <figure data-file="assets/img/log18-9.jpg" style="--r: 2.000; --w: 1530px"><img src="../assets/img/log18-9.jpg" alt="Raw Baro Readings" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 10 - Raw Baro Readings</figcaption></figure>
   </div>
   <div class="prose">
-    <p>Pleasent event alert - The camera commands work well (fig 11)</p>
+    <p>Pleasant event alert - The camera commands work well (fig 11)</p>
   </div>
   <div class="figs figs-1">
     <figure class="video" data-file="assets/video/log18-v2.mp4" style="--r: 0.562"><video controls preload="metadata" src="../assets/video/log18-v2.mp4" onerror="this.parentNode.classList.add('missing')"></video><figcaption>fig 11 - Runcam arming from GCS</figcaption></figure>
   </div>
   <div class="prose">
-    <p>Well this is sad. I broke another TFAC board (fig 12). This was extremely stupid. I had the switch wire right up against the 5V and GND lines of the servo, when I plugged in the battery it looks like I fried the Teensy's VREG. I think it should be salvageable, and then only think I need to do is replace the VREG.</p>
+    <p>Well this is sad. I broke another TFAC board (fig 12). This was extremely stupid. I had the switch wire right up against the 5V and GND lines of the servo, when I plugged in the battery it looks like I fried the Teensy's VREG. I think it should be salvageable, and the only think I need to do is replace the VREG.</p>
   </div>
   <div class="figs figs-1">
     <figure data-file="assets/img/log18-10.png" style="--r: 1.294; --w: 872px"><img src="../assets/img/log18-10.png" alt="Broken TFAC r3" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 12 - Broken TFAC r3</figcaption></figure>
