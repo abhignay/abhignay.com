@@ -37,7 +37,7 @@ nav: index
     <h3>At a glance</h3>
     <ul>
       <li><strong>Mass:</strong> 1.7 kg</li>
-      <li><strong>Propulsion:</strong> two Emax ECO II 2807 1300KV brushless motors in a stacked, counter rotating ("pancake") layout with individual 80A ESCs</li>
+      <li><strong>Propulsion:</strong> two EMAX ECO II 2807 1300KV brushless motors in a stacked, counter-rotating ("pancake") layout with individual 80A ESCs</li>
       <li><strong>Steering:</strong> four jet vanes in a cross layout (X+, X-, Y+, Y-), each on its own servo, ±30° range</li>
       <li><strong>Flight computer:</strong> TFAC, my custom flight computer</li>
       <li><strong>Sensors:</strong> BMI088 IMU for attitude, TF-Luna LiDAR for altitude, PMW3901 optical flow sensor for XY position</li>
@@ -62,15 +62,15 @@ nav: index
     <p>Telemetry runs on a separate board. When TFAC sent and received telemetry itself, the radio code kept blocking the control loop, so I repurposed my Pad Beacon computer as a dedicated telemetry board. TFAC hands it packets over I2C, and Pad Beacon sends them down to the ground station, which is my Liftoff Logic board from an earlier TVC rocket project. Splitting it up also doubled the telemetry rate from 2.5 Hz to 5 Hz, and I'm aiming for 10 Hz next.</p>
 
     <h2 id="software">Software and control</h2>
-    <p>Before flying, I modelled the hopper in Simulink with a 6DOF quaternion block for the dynamics, using the thrust and vane polynomials from the test stand. The controller is a cascaded PID, with loops for roll, pitch, yaw and altitude. I tuned it with closed-loop Ziegler-Nichols and a lot of trial and error. For now this is only the hover controller; position control comes next.</p>
+    <p>Before flying, I modeled the hopper in Simulink with a 6DOF quaternion block for the dynamics, using the thrust and vane polynomials from the test stand. The controller is a cascaded PID, with loops for roll, pitch, yaw and altitude. I tuned it with closed-loop Ziegler-Nichols and a lot of trial and error. For now this is only the hover controller; position control comes next.</p>
     <p>The flight itself is run by a state machine:</p>
     <ul>
       <li><strong>Init:</strong> initialize and debias all sensors.</li>
       <li><strong>Idle:</strong> the hopper beeps and blinks green while it waits for a liftoff command from the ground station.</li>
       <li><strong>Motor startup:</strong> the motors hold 40% throttle for 3 seconds.</li>
-      <li><strong>Takeoff:</strong> the hopper raises itself to a hover altitude of 0.5m.</li>
+      <li><strong>Takeoff:</strong> the hopper raises itself to a hover altitude of 0.5 m.</li>
       <li><strong>Hover:</strong> the hopper holds its altitude and attitude for about 10 seconds.</li>
-      <li><strong>End of hover:</strong> the indicator LED changes colour to warn that the hover is ending in 2 seconds.</li>
+      <li><strong>End of hover:</strong> the indicator LED changes color to warn that the hover is ending in 2 seconds.</li>
       <li><strong>Descent and landed:</strong> the motors shut off, and once the hopper is back on the ground its data is moved to the SD card.</li>
     </ul>
     <p>An abort can be triggered at any time, either from a button in the ground software or automatically if the hopper tilts past 35° in pitch or yaw. Aborting cuts the motors straight away and saves the data.</p>
@@ -82,7 +82,7 @@ nav: index
     <p>Over those flights I added trims to counter the hopper's natural lean, moved the angle errors into the body frame, raised the hover feedforward and widened the vane range. By IFT 6 the hopper needed almost no help: its spin rate dropped from 51 °/s to 29 °/s and it held 0.49 m much more steadily. IFT 7 ended with the hopper flying into my door, and after a quick patch-up IFT 8 broke a landing leg and two servo holders, which brought Hopper Block 1 to an end. All eight flights, with video and flight data, are in <a href="hopper-build-log/entry-3.html">build log entry 3</a>.</p>
         <h3>Block 2: untethered flights</h3>
     <p>The untethered flights were short hops from the floor, testing a full takeoff, hover and landing sequence. The first showed that the TF-Luna LiDAR can't be trusted below about 20 cm: its reading froze near the floor, the altitude loop kept adding thrust, and the vehicle overshot to about 1.07 m. I wrote a landing sequence that doesn't rely on the LiDAR near the floor: a fixed 63% descent throttle, with the motors cutting when the floor reading drops below 10 cm, after a 2.5 s timeout, or immediately if it tips past 20°. It cut cleanly on the floor reading in flight.</p>
-    <p>The hops also showed how messy the air is near the floor. With trims tuned at altitude, one hop held within about 4° for its first 2 s. But when I retuned the trims for the floor, it stayed within 2° up to about 0.3 m and then leaned 18° the other way as it climbed out of ground effect. With no position sensing, it also drifted about half a metre in 2 s. Since longer untethered flights weren't safe indoors, I moved back to the tether.</p>
+    <p>The hops also showed how messy the air is near the floor. With trims tuned at altitude, one hop held within about 4° for its first 2 s. But when I retuned the trims for the floor, it stayed within 2° up to about 0.3 m and then leaned 18° the other way as it climbed out of ground effect. With no position sensing, it also drifted about half a meter in 2 s. Since longer untethered flights weren't safe indoors, I moved back to the tether.</p>
 
     <h3>Block 2: tethered flights</h3>
     <p>The tethered flights start hanging from a ceiling line and lift off it. Each round of flights uncovered a new problem:</p>
@@ -91,7 +91,7 @@ nav: index
       <li><strong>A stiff rope pushing the mast:</strong> the twisted nylon line sprang into kinks as it went slack and pushed the top of the mast, giving a consistent lean. Switching to a limp braided cloth rope removed it.</li>
       <li><strong>Gains:</strong> raising the outer attitude gain from 2.5 to 3.5 reduced the lean, and a roll trim fix brought in-flight spin under 22 °/s.</li>
     </ul>
-    <p>The best of these flights held within 3° for over 3 seconds, and another held within 2° for 2.5s. Every flight still ended the same way, though: with no position sensing, it drifted about a metre until the line caught the top of the mast and tipped it over. Shortening the tether so it only has about 15 cm of slack at hover kept the vehicle roughly in place, and in my best flight it held about 0.9 m within 5° for around 4 seconds. That flight ended when the short line, which had twisted as the vehicle turned during startup, unwound and spun it at up to 78 °/s. Currently, I'm working on holding the heading so the line can't twist, then adding an optical flow sensor for position control.</p>
+    <p>The best of these flights held within 3° for over 3 seconds, and another held within 2° for 2.5 s. Every flight still ended the same way, though: with no position sensing, it drifted about a meter until the line caught the top of the mast and tipped it over. Shortening the tether so it only has about 15 cm of slack at hover kept the vehicle roughly in place, and in my best flight it held about 0.9 m within 5° for around 4 seconds. That flight ended when the short line, which had twisted as the vehicle turned during startup, unwound and spun it at up to 78 °/s. Currently, I'm working on holding the heading so the line can't twist, then adding an optical flow sensor for position control.</p>
 
     <p class="more">For how the hopper got here, see the <a href="hopper-build-log/index.html">build log</a>.</p>
   </div>
