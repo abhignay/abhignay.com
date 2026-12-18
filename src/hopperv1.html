@@ -1,5 +1,5 @@
 title: Hopper v1 | Abhigna Y
-description: The first revision of the TVC hopper, powered by an EDF.
+description: Hopper v1, my first thrust vectored hopper: an EDF-powered vehicle steered by four jet vanes, built from 3D printed parts and carbon fiber rods.
 nav: index
 ---
 <div class="wrap">
@@ -7,16 +7,123 @@ nav: index
     <a class="back" href="tvc-hopper.html">TVC Hopper</a>
     <h1>Hopper v1</h1>
     <p class="lede">The first revision of the vehicle, powered by an EDF.</p>
+    <p class="when">December 2024 - March 2025</p>
+    <!-- Contents list. Each link jumps to the <h2> with the matching id below. -->
+    <p class="jump">
+      <a href="#overview">Overview</a>
+      <a href="#first-design">First design</a>
+      <a href="#structure">Structure</a>
+      <a href="#propulsion">Propulsion and steering</a>
+      <a href="#ground">Test stand and ground station</a>
+      <a href="#testing">Thrust testing</a>
+      <a href="#lessons">What I learned</a>
+    </p>
   </header>
 
   <div class="figs figs-1">
     {{img hopper-v1.jpg | Hopper v1}}
   </div>
 
-  <!-- Replace the "coming soon" paragraph with your write-up.
-       Use <h2> for section headings and <p> for paragraphs. -->
   <div class="prose">
-    <p class="placeholder">Write-up coming soon.</p>
-    <p>Until then, the EDF-powered hopper is covered in Dev Logs <a href="post/november-december-2024.html">22</a> and <a href="post/january-march-2025.html">23</a>.</p>
+    <h2 id="overview">Overview</h2>
+    <p>Hopper v1 was the first version of my thrust vectored hopper. The plan was a vertical takeoff and landing vehicle lifted by an electric ducted fan (EDF) and steered by four servo-driven vanes in the fan's exhaust. The long-term goal was for it to fly itself to a catch tower and land on it, the way Starship's Super Heavy booster is caught.</p>
+    <p>It never flew. When I put the finished vehicle on a load cell, the EDF made far less thrust than it needed, so I moved to counter-rotating brushless motors, which became <a href="hopperv2.html">Hopper v2</a>. In the dev logs this vehicle goes by Lander v1 (the cardboard tube design) and Lander v2 (the version I built).</p>
+
+    <h3>At a glance</h3>
+    <ul>
+      <li><strong>Propulsion:</strong> 66 mm 3-4s EDF, rated for 1.3 kg of thrust, measured at about 0.8 kg</li>
+      <li><strong>Steering:</strong> four servo-driven thrust vanes below the EDF exhaust</li>
+      <li><strong>Structure:</strong> two 8 mm carbon fiber rods, 500 mm long, with a 3D printed thrust tube as the central hub</li>
+      <li><strong>Landing legs:</strong> 3D printed legs and struts</li>
+      <li><strong>Power:</strong> 4s 2200mAh LiPo</li>
+    </ul>
+
+    <h2 id="why">Why a hopper</h2>
+    <p>Until the end of 2024 I was building actively guided rockets. Rocketry in India is already a legal gray area, and adding a control system to a rocket felt like it might push past some legal boundaries. Even if the chance was small, it wasn't one I wanted to take. I still wanted to build actively guided vehicles, and I really wanted to build something like Starship, so I went with the next best thing: an EDF-powered hopper.</p>
+
+    <h2 id="first-design">First design: a cardboard airframe</h2>
+    <p>The first design was built the way I build rockets, with two sections of 74 mm cardboard tube as the airframe and a 66 mm 3-4s EDF sized to fit inside. The aft section held the EDF with an air duct and an exhaust tube, and right below the exhaust were four servos with thrust vanes to steer the vehicle. The forward section held the nosecone, avionics, ESCs and a camera.</p>
+  </div>
+
+  <div class="figs figs-2">
+    {{img log22-6.jpg | 66mm EDF | The 66 mm EDF}}
+    {{img log23-1.png | Lander CAD with cardboard tube airframe | The first design, with a cardboard tube airframe}}
+  </div>
+
+  <div class="prose">
+    <p>Feeding the EDF air through the side of a tube took three tries. The first air duct was a plain triangular opening with nothing to guide the air to the fan. The second was a NACA duct with a path leading to the EDF, but the vehicle would never fly fast enough for a NACA duct to help. All it needed was a way to let air in, so the third version used a simpler squircle-shaped opening.</p>
+  </div>
+
+  <div class="figs figs-1">
+    {{img log23-3.jpg | Three versions of the air duct | Air ducts: version 1 (right), version 2 (middle), version 3 (left)}}
+  </div>
+
+  <div class="prose">
+    <p>The design didn't last long. The EDF was rated for 1.3 kg of thrust, and the real number was always going to be lower. The vehicle came out at around 1.5 kg, and the cardboard tubes alone were over 0.6 kg. Even on paper it couldn't lift itself.</p>
+
+    <h2 id="structure">Structure: 3D prints and carbon fiber</h2>
+    <p>To save mass I dropped the cardboard and built the structure from 3D printed parts and carbon fiber rods. The first layout used three 4 mm rods, and I settled on two 8 mm rods, 500 mm long.</p>
+  </div>
+
+  <div class="figs figs-1">
+    {{img log23-6.png | Hopper v1 CAD with carbon fiber rods | Early CAD of the carbon fiber layout}}
+  </div>
+
+  <div class="prose">
+    <p>The thrust tube became the hub of the vehicle. In the cardboard design it only carried the EDF's exhaust, but here everything attaches to it: the servos, the carbon fiber rods and the struts for the landing legs.</p>
+  </div>
+
+  <div class="figs figs-2">
+    {{img log23-7.jpg | Thrust tube exhaust view | Thrust tube, exhaust side}}
+    {{img log23-8.jpg | Thrust tube | The thrust tube as the vehicle's hub}}
+  </div>
+
+  <div class="prose">
+    <p>I planned to make the legs and struts from 4 mm carbon fiber rods, but I couldn't cut them safely or cleanly from the 1000 mm lengths I had, so I 3D printed the legs and their mounts instead. The legs shouldn't take much damage in a normal landing, so printing them was a fair trade. With that, the whole vehicle was put together for testing, as shown at the top of this page.</p>
+
+  <div class="prose">
+    <h2 id="propulsion">Propulsion and steering</h2>
+    <p>The EDF blows straight down through the thrust tube. The tube's opening matches the EDF's diameter and narrows to an exhaust port about 12 mm smaller. Honestly, I picked that size because it looked cool in CAD, not from any calculation, and working out the ideal exhaust diameter was on my list of things to test.</p>
+    <p>Below the exhaust are four thrust vanes, each on its own servo. Deflecting the vanes turns the exhaust sideways to steer the vehicle, the same idea Hopper v2 still uses.</p>
+  </div>
+
+  <div class="figs figs-1">
+    {{img log23-2.jpg | Thrust tube for the EDF | The first thrust tube}}
+  </div>
+
+  <div class="prose">
+    <h2 id="ground">Test stand and ground station</h2>
+    <p>I designed a test stand from 2020 aluminum extrusion, with a load cell at the bottom to measure the EDF's thrust and a second load cell on an arm to measure the side force from the vanes. For the first tests I only built the thrust part, along with a quick 3D printed air inlet and load cell adapter.</p>
+  </div>
+
+  <div class="figs figs-2">
+    {{img log23-4.png | Test stand CAD | Test stand design}}
+    {{img log23-10.jpg | Test stand with vehicle installed | The vehicle on the test stand}}
+  </div>
+
+  <div class="prose">
+    <p>I also made a new ground station UI for the project. Like my first ground station, it's a big screen of fast-updating graphs and data, with a panel of vehicle controls in the middle. It was built to show data from both the hopper and the catch tower.</p>
+  </div>
+
+  <div class="figs figs-1">
+    {{img log23-5.png | Ground station UI | Ground station UI}}
+  </div>
+
+  <div class="prose">
+    <h2 id="testing">Thrust testing</h2>
+    <p>The big question was how far the EDF's real thrust would fall short of its 1.3 kg rating. I had already cut the mass as far as I could, so I could live with about 0.2 kg less. Anything more meant rethinking the propulsion.</p>
+    <p>With a fully charged 4s 2200mAh LiPo, the EDF peaked at about 0.8 kg, almost 40% below its rating and nowhere near enough to lift the vehicle.</p>
+  </div>
+
+  <div class="figs figs-1">
+    {{img log23-11.jpg | EDF thrust test setup | EDF thrust test setup}}
+  </div>
+
+  <div class="prose">
+    <h2 id="lessons">What I learned</h2>
+    <p>The biggest lesson was to test the critical parts first. A load cell test would have shown the EDF was too weak before I designed and printed a whole vehicle around it. For Hopper v2, I tested the motors on a load cell before building the rest of the vehicle.</p>
+    <p>Building v1 also showed me that an EDF isn't a great fit for this kind of vehicle anyway. A single fan produces a roll torque the vehicle has to fight, and the fix is a second set of blades spinning the other way. So for the next version I switched to two counter-rotating brushless motors, each rated for over 2 kg of thrust on a 7" prop.</p>
+    <p>A lot of v1 carried forward: the upper section with its carbon fiber rods, the vanes in the airflow, and the test stand extrusions. The rest of the story is on the <a href="hopperv2.html">Hopper v2</a> page and in the <a href="hopper-build-log/index.html">build log</a>.</p>
+    <p class="more">This vehicle was covered as it happened in Dev Logs <a href="post/november-december-2024.html">22</a> and <a href="post/january-march-2025.html">23</a>.</p>
   </div>
 </div>
