@@ -1,0 +1,54 @@
+title: Build log entry 4 | Hopper Build Log | Abhigna Y
+description: The handheld test flights of hopper block 2, from November 30th to December 5th.
+nav: index
+---
+<div class="wrap">
+  <header class="page-head">
+    <a class="back" href="index.html">Build log</a>
+    <h1>Handheld Test Flights</h1>
+    <p class="when">December 5th 2026</p>
+  </header>
+
+  <div class="prose">
+    <p>After IFT 8 broke the hopper, I reprinted the landing leg and servo holders and put it back together for Block 2. In this log I'm going to be detailing the handheld flights I did between November 30th and December 5th. I'm continuing the numbering from Block 1, so these are IFT 9 to 18.</p>
+    <p>The flights are set up the same way as in Block 1, motors go to 40% for 3 seconds while I lift the hopper to 0.5 meters and then go up to hover throttle. The difference this time is that I don't fully let go of the vehicle. I hold the top of the mast loosely so the hopper is carrying its own weight, and I only step in if it's about to hit something. I also did a motors-off bench test before every flight to make sure the new settings were actually on the vehicle.</p>
+
+    <h2>Pre IFT 9</h2>
+    <p>Before IFT 8 I'd already added a spin rate abort, dropped the tilt abort from 35 to 25 degrees and made the vanes zero out once the motors shut off. The big change for Block 2 was in the mixer. Before, if one pair of vanes was busy correcting tilt, the spin correction got cut on all four vanes, which is how the spin ran away to -300 deg/s in IFT 8. Now the spin correction gets shared between the X and Y pairs, so the pair with more room takes more of it. I also froze the roll I term while the spin is being cut so it doesn't wind up.</p>
+
+    <h2>IFT 9 - 18</h2>
+  </div>
+
+  <div class="table-scroll">
+    <table class="flights">
+      <thead>
+        <tr><th scope="col">Flight</th><th scope="col">Results of the test</th><th scope="col">Changes for the next flight</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>IFT 9</td><td>First flight with the new mixer and the best one so far! Average tilt went down to 5.1 degrees from 8 degrees in IFT 8, and I barely had to step in. It did feel like the vehicle leaned over in yaw and kept moving in that direction though.</td><td>-4 degree yaw trim, hover feedforward of 17N.</td></tr>
+        <tr><td>IFT 10</td><td>The yaw trim got rid of the lean and the altitude hold was good the whole flight. The second half of the flight was worse, the Y+ vane kept hitting its limit because pitch and yaw needed so much vane just to stay level. I did a hang test after this to balance the hopper, but it hung pretty much straight, so the weight isn't the problem.</td><td>Vane limit up from 30 to 35 degrees, and run the lower motor 4% faster than the upper one to take some of the roll off the vanes.</td></tr>
+        <tr><td>IFT 11</td><td>The 35 degree vane limit helped quite a bit, average tilt was 6.9 degrees and I had to step in about half as much as IFT 10. The 4% motor split didn't really do anything for roll.</td><td>Motor split up to 8%.</td></tr>
+        <tr><td>IFT 12</td><td>My best handheld flight, 16 seconds of hover at 0.5 meters with an average tilt of 6.1 degrees. The 8% motor split actually worked this time and took a good chunk of the roll load off the vanes. There was one rough patch where it spun up to -123 deg/s, and then I think I bumped it with my hand. The pitch I term also kept climbing for the whole flight, which I didn't think much of at the time (more on that in IFT 18).</td><td>The I terms were taking 6-8 seconds to settle so I bumped up pitch and yaw Ki from 0.25 to 0.375. Roll trim down from 7 to 4.</td></tr>
+        <tr><td>IFT 13</td><td>This was a pretty bad flight, I had to step in a lot. The higher Ki made the hopper slowly rock back and forth in pitch and yaw, and it kept getting worse as the flight went on. Average tilt doubled to 12 degrees.</td><td>Ki back to 0.25.</td></tr>
+        <tr><td>IFT 14</td><td>No more rocking, but the hopper pitched over right after takeoff again and rolled quite a bit. I think 7 or 8 was a better roll trim than 4. The pitch lean happens because the I term starts at zero, and the -8.5 pitch trim was only giving it about half of what it needs.</td><td>Pitch trim from -8.5 to -14, roll trim back to 7.</td></tr>
+        <tr><td>IFT 15</td><td>Still felt pretty unstable, and the spin got a lot worse. The extra pitch trim didn't actually help: one of the Y vanes stayed where it was and the other one went from +12 to +26 degrees, where it wasn't doing much. That made me think something was off with the vanes themselves.</td><td>I built a small IMU rig to measure the actual vane angles and found some servos were only reaching 75-85% of where they were told to go. I added a correction for each vane in the mixer and replaced the X+ servo.</td></tr>
+        <tr><td>IFT 16</td><td>The vane correction fixed the pitch getting mixed into roll, but now the spin was oscillating a lot faster. All my gains were tuned when the vanes were only reaching about 85-90% of their commands, so now they were all effectively higher. Looking at the video, I was also gripping and moving it around a lot more than I should have.</td><td>Scale all the gains down by about 0.89, pitch trim -11, roll trim +3. Hold it loosely with one hand and follow it instead of steering it.</td></tr>
+        <tr><td>IFT 17</td><td>The lower gains fixed the spin, it was back to about where IFT 12 was. Tilt was still worse than IFT 12 though, and the pitch I term kept climbing until it hit its limit, so it looked like the pitch trim was still too small.</td><td>Pitch trim -17, yaw trim 0.</td></tr>
+        <tr><td>IFT 18</td><td>The bigger trim didn't change anything, the pitch I term ended up around -6 again just like the last few flights. Turns out the thing pushing back against the vanes was my hand. Since I'm holding it upright the controller never sees its correction working, so it keeps asking for more. That's also why IFT 12 looked so good, I was holding it up and hiding a pitch trim that was way too small. In this flight I ended up following it all the way across the room.</td><td>Handheld flights can't tell me the right trims since my hand is part of the system. Time to move to a tether and get my hands off the hopper.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <p>Even though the trims didn't get sorted out, a lot of what the hopper flies with now came out of these flights: the new mixer, the 35 degree vanes, the motor split and the vane correction. Next up are the tethered flights.</p>
+  </div>
+
+  <!-- Flight videos and data go here once the CSVs and videos are added.
+       Copy the flight-viewer block from entry-3.html and fill in the list. -->
+
+  <!-- Link to the entries before and after this one. Leave <span></span> where there is none. -->
+  <nav class="pager" aria-label="Build log entries">
+    <a href="entry-3.html">Older: Build log entry 3</a>
+    <span></span>
+  </nav>
+</div>
