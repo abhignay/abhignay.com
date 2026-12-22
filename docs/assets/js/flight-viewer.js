@@ -2,6 +2,7 @@
 // Needs uPlot (assets/js/uPlot.iife.min.js) loaded first.
 // Flights are listed in <script type="application/json" id="flight-list"> on the page:
 //   name, video, csv, videoOffset (seconds into the video when Flight Time is 0).
+//   A flight with a video but no csv plays its video and says no data was captured.
 (function () {
   var box = document.querySelector("[data-flight-viewer]");
   if (!box || !window.uPlot) return;
@@ -32,11 +33,12 @@
   var DARK_COLOURS = ["#93a8ff", "#f2a900", "#3fd0b8", "#ef7cbf"];
 
   var current = null, plots = [], data = null, cache = {};
+  function usable(f) { return !!(f.csv || f.video); }
 
   flights.forEach(function (f, i) {
     var o = document.createElement("option");
-    o.value = i; o.textContent = f.name + (f.csv ? "" : " (coming soon)");
-    o.disabled = !f.csv;
+    o.value = i; o.textContent = f.name + (usable(f) ? "" : " (coming soon)");
+    o.disabled = !usable(f);
     select.appendChild(o);
   });
 
@@ -179,22 +181,25 @@
   function load(i) {
     current = flights[i];
     select.value = i;
-    prev.disabled = !flights.slice(0, i).some(function (f) { return f.csv; });
-    next.disabled = !flights.slice(i + 1).some(function (f) { return f.csv; });
+    prev.disabled = !flights.slice(0, i).some(usable);
+    next.disabled = !flights.slice(i + 1).some(usable);
     video.src = current.video;
     data = null; build();
+    if (history.replaceState) history.replaceState(null, "", "#" + current.name.toLowerCase().replace(/\s+/g, "-"));
+    var hint = box.querySelector(".flight-hint");
+    if (hint) hint.hidden = !current.csv;
+    if (!current.csv) { readout.textContent = "Data was not captured for this flight."; return; }
     readout.textContent = "Loading flight data";
     (cache[current.csv] ? Promise.resolve(cache[current.csv]) :
       fetch(current.csv).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
         .then(function (t) { return (cache[current.csv] = parse(t)); }))
       .then(function (d) { if (flights[i] !== current) return; data = d; build(); updateReadout(); })
       .catch(function () { readout.textContent = "Couldn't load the data for this flight."; });
-    if (history.replaceState) history.replaceState(null, "", "#" + current.name.toLowerCase().replace(/\s+/g, "-"));
   }
 
   function step(dir) {
     var i = +select.value + dir;
-    while (flights[i] && !flights[i].csv) i += dir;
+    while (flights[i] && !usable(flights[i])) i += dir;
     if (flights[i]) load(i);
   }
 
@@ -227,8 +232,8 @@
   // Open the flight named in the address (#ift-3), or the first one with data.
   var want = location.hash.slice(1), first = -1;
   flights.forEach(function (f, i) {
-    if (first < 0 && f.csv) first = i;
-    if (f.csv && f.name.toLowerCase().replace(/\s+/g, "-") === want) first = i;
+    if (first < 0 && usable(f)) first = i;
+    if (usable(f) && f.name.toLowerCase().replace(/\s+/g, "-") === want) first = i;
   });
   if (first >= 0) load(first);
 })();

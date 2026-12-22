@@ -45,7 +45,8 @@ nav: index
 
   <!-- Flight videos and data. To add a flight, fill in its entry in the list below:
        video and csv file paths, and videoOffset = seconds into the video when Flight Time is 0
-       (negative if the video starts after the motors do). -->
+       (negative if the video starts after the motors do). Leave csv empty ("") for a flight
+       whose data wasn't captured; it then shows just the video. -->
   <link rel="stylesheet" href="../assets/flight-viewer.css?v=3">
   <section class="flight-viewer" data-flight-viewer>
     <div class="flight-bar">
@@ -65,6 +66,7 @@ nav: index
     {"name": "IFT 11", "video": "../assets/flights/ift-11.mp4", "csv": "../assets/flights/ift-11.csv", "videoOffset": -0.5},
     {"name": "IFT 12", "video": "../assets/flights/ift-12.mp4", "csv": "../assets/flights/ift-12.csv", "videoOffset": 0.86},
     {"name": "IFT 13", "video": "../assets/flights/ift-13.mp4", "csv": "../assets/flights/ift-13.csv", "videoOffset": 1.26},
+    {"name": "IFT 14", "video": "../assets/flights/ift-14.mp4", "csv": "", "videoOffset": 0},
     {"name": "IFT 15", "video": "../assets/flights/ift-15.mp4", "csv": "../assets/flights/ift-15.csv", "videoOffset": -0.77},
     {"name": "IFT 16", "video": "../assets/flights/ift-16.mp4", "csv": "../assets/flights/ift-16.csv", "videoOffset": -0.58},
     {"name": "IFT 17", "video": "../assets/flights/ift-17.mp4", "csv": "../assets/flights/ift-17.csv", "videoOffset": -0.78},
@@ -72,14 +74,7 @@ nav: index
   ]
   </script>
   <script src="../assets/js/uPlot.iife.min.js?v=2"></script>
-  <script src="../assets/js/flight-viewer.js?v=3"></script>
-
-  <div class="prose">
-    <p>The flight data for IFT 14 didn't get saved, so here's just the video.</p>
-  </div>
-  <div class="figs figs-1">
-    {{video ift-14.mp4 | IFT 14}}
-  </div>
+  <script src="../assets/js/flight-viewer.js?v=4"></script>
 
   <!-- Link to the entries before and after this one. Leave <span></span> where there is none. -->
   <nav class="pager" aria-label="Build log entries">
