@@ -1,11 +1,11 @@
 title: Launch Control System | Abhigna Y
-description: Launch Control System: Wireless launch system for rockets. Full write-up coming soon.
+description: Launch Control System: a wireless launch system for my TVC rockets, with a launchpad computer and a pad remote talking over encrypted radio.
 nav: archive
 ---
 <div class="wrap">
   <header class="page-head">
     <a class="back" href="archive.html">Archive</a>
-    <div class="when">Oct to Nov 2024 <span class="status">Coming soon</span></div>
+    <div class="when">May to Nov 2024</div>
     <h1>Launch Control System</h1>
     <p class="lede">Wireless launch system for rockets.</p>
   </header>
@@ -14,7 +14,101 @@ nav: archive
     {{img archive-project-2.jpg | Launch Control System}}
   </div>
 
-  <div class="prose coming-soon">
-    <p>The full write-up for this project is coming soon. In the meantime, the <a href="archive.html#dev-logs">development logs</a> cover it as it happened.</p>
+  <div class="prose">
+    <h2 id="overview">Overview</h2>
+    <p>The launch control system was built for my <a href="tvc-rockets.html">TVC rocket project</a>. It's made up of two computers: a launchpad computer that sits at the pad, and a pad remote that I hold to run the countdown and launch the rocket. Both computers have an RFM69HCW radio module that they use for communication, and the packets are encrypted as a treat :).</p>
+
+    <h2 id="computers">The computers</h2>
+    <p>I designed PCBs for both the launchpad computer and the launch remote. The launch remote has several button inputs that I can configure later, while the launchpad computer has 2 pyro channels, 6 servo outputs and a plethora of I/O. The launchpad computer runs on a Teensy and the pad remote on an RP2040.</p>
+  </div>
+
+  <div class="figs figs-2">
+    {{img log19-9.png | Launchpad computer layout | Launchpad computer layout}}
+    {{img log19-10.png | Launch remote PCB layout | Launch remote PCB layout}}
+  </div>
+
+  <div class="prose">
+    <p>Before getting the boards made, I tested out the RFM69HCW communication between a Teensy (for the pad computer) and an RP2040 (for the pad remote).</p>
+  </div>
+
+  <div class="figs figs-1">
+    {{img log20-2.jpg | RFM69 communication testing | RFM69 communication testing}}
+  </div>
+
+  <div class="prose">
+    <p>I got all the launchpad computers fabricated from JLCPCB, and put together the launch remote first. I was worried about how well I shielded the telemetry radio's antenna, but it works nominally.</p>
+  </div>
+
+  <div class="figs figs-2">
+    {{img log21-3.jpg | Launch computers, TFAC and RFM69 breakout | The launch computers, along with an RFM69 breakout and more TFAC r3 boards}}
+    {{img log21-4.jpeg | Pad remote computer fully assembled | Pad remote computer fully assembled}}
+  </div>
+
+  <div class="prose">
+    <h2 id="remote">The pad remote</h2>
+    <p>Next I turned the pad remote PCB into an actual remote. My idea for this was a 3D printed enclosure with several buttons:</p>
+    <ul>
+      <li>a key switch for arming the system</li>
+      <li>a flick switch for putting the system in a hold</li>
+      <li>a green push button for resetting the countdown</li>
+      <li>a big red button for launching the rocket (because obviously)</li>
+      <li>a 7-segment display to show the countdown sequence</li>
+    </ul>
+  </div>
+
+  <div class="figs figs-1">
+    {{img log21-5.jpg | Initial pad remote designs | Initial designs}}
+  </div>
+
+  <div class="prose">
+    <p>Implementing the design in CAD was rather straightforward, everything translated from paper to CAD quite easily. The only thing I had to change was adding a bump at the bottom of the case, because the key switch was too long to fit in the case with a LiPo at the bottom.</p>
+  </div>
+
+  <div class="figs figs-2">
+    {{img log21-6.png | CAD of the pad remote | CAD of the pad remote}}
+    {{img log21-7.png | Pad remote internals | Pad remote internals}}
+    {{img log21-8.jpg | Pad remote fully built | Pad remote fully built}}
+    {{img log21-9.jpg | Wires and hot glue inside the pad remote | A mess of wires and hot glue on the inside}}
+  </div>
+
+  <div class="prose">
+    <p>Finally I wrote some software with all the switches performing their real actions.</p>
+  </div>
+
+  <div class="figs figs-1">
+    {{video log21-v1.mp4 | Pad remote working}}
+  </div>
+
+  <div class="prose">
+    <h2 id="pad">The launchpad computer</h2>
+    <p>After the remote, I assembled the launchpad computer. The assembly process was smooth and everything works nominally.</p>
+  </div>
+
+  <div class="figs figs-2">
+    {{img log22-1.jpg | Launchpad computer assembled | Launchpad computer assembled}}
+    {{img log22-2.jpg | Launchpad computer assembled | Launchpad computer assembled}}
+  </div>
+
+  <div class="prose">
+    <p>With both the pad computer and the pad remote done, it was time to test the radio communication between them.</p>
+  </div>
+
+  <div class="figs figs-2">
+    {{img log22-3.jpg | Pad remote and computer communicating via RFM69 | Pad remote and computer communicating via RFM69}}
+    {{img log22-4.png | Data being received and acknowledged | Data being received and acknowledged}}
+  </div>
+
+  <div class="prose">
+    <p>After that I wrote code to send the pad remote's status to the launchpad, i.e. whether the countdown has started, has been reset, etc.</p>
+  </div>
+
+  <div class="figs figs-1">
+    {{video log22-v1.mp4 | Communication between pad remote and pad computer}}
+  </div>
+
+  <div class="prose">
+    <h2 id="after">What happened next</h2>
+    <p>At the end of 2024 I stopped working on guided rockets and moved on to the <a href="tvc-hopper.html">TVC hopper</a> (more on why on the <a href="tvc-rockets.html">TVC rockets</a> page), so the launch control system never got to launch anything. The launchpad computer, Liftoff Logic, didn't go to waste though. It now runs the hopper's <a href="teststand.html">test stand</a> and works as the hopper's ground station.</p>
+    <p class="more">This project was covered as it happened in Dev Logs <a href="post/april-may-2024.html">19</a>, <a href="post/june-august-2024.html">20</a>, <a href="post/september-october-2024.html">21</a> and <a href="post/november-december-2024.html">22</a>.</p>
   </div>
 </div>

@@ -14,9 +14,9 @@
   })();
 </script>
 <title>TVC Rockets | Abhigna Y</title>
-<meta name="description" content="TVC Rockets: Rockets that fly without fins.">
+<meta name="description" content="TVC Rockets: actively stabilized, finless rockets steered by thrust vector control, from the first TVC mounts to why the project ended.">
 <meta property="og:title" content="TVC Rockets | Abhigna Y">
-<meta property="og:description" content="TVC Rockets: Rockets that fly without fins.">
+<meta property="og:description" content="TVC Rockets: actively stabilized, finless rockets steered by thrust vector control, from the first TVC mounts to why the project ended.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.abhignay.com/tvc-rockets">
 <meta property="og:image" content="https://www.abhignay.com/assets/img/hopper-hero.jpg">
@@ -50,7 +50,7 @@
 <div class="wrap">
   <header class="page-head">
     <a class="back" href="archive">Archive</a>
-    <div class="when">May to Dec 2024 <span class="status">Coming soon</span></div>
+    <div class="when">May to Dec 2024</div>
     <h1>TVC Rockets</h1>
     <p class="lede">Rockets that fly without fins.</p>
   </header>
@@ -59,8 +59,63 @@
     <figure data-file="assets/img/archive-project-3.jpg" style="--r: 0.620; --w: 526px"><img src="assets/img/archive-project-3.jpg" alt="TVC Rockets" loading="lazy" onerror="this.parentNode.classList.add('missing')"></figure>
   </div>
 
-  <div class="prose coming-soon">
-    <p>The full write-up for this project is coming soon. In the meantime, the <a href="archive#dev-logs">development logs</a> cover it as it happened.</p>
+  <div class="prose">
+    <h2 id="overview">Overview</h2>
+    <p>In May 2024 I started a new project: actively stabilized rockets via thrust vector control. Instead of fins, the rocket steers by gimballing its motor. There isn't much I can do in the domain of high-power rocketry in India as an individual because of various different restrictions. These TVC rockets are mid-powered, so they don't fly very high or fast, so it should be relatively easier to do more with these rockets.</p>
+    <p>Alongside the rocket, I built a wireless <a href="launch-control">launch control system</a> with a launchpad computer and a pad remote.</p>
+
+    <h2 id="half-mount">First TVC mount: a half mount</h2>
+    <p>My first TVC mount was an onion gimbal half mount. With my first version I made the range of motion too small (only 2°), so I fixed that with v2.</p>
+  </div>
+
+  <div class="figs figs-2">
+    <figure data-file="assets/img/log20-1.png" style="--r: 0.953; --w: 738px"><img src="assets/img/log20-1.png" alt="TVC mount CAD" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>TVC mount CAD</figcaption></figure>
+    <figure class="video" data-file="assets/video/log20-v1.mp4" style="--r: 0.562"><video controls preload="metadata" src="assets/video/log20-v1.mp4" onerror="this.parentNode.classList.add('missing')"></video><figcaption>TVC mount v1 testing</figcaption></figure>
+  </div>
+
+  <div class="prose">
+    <p>After that I refined the TVC mount and fully printed and tested it. And it works great, like really great!</p>
+  </div>
+
+  <div class="figs figs-1">
+    <figure class="video" data-file="assets/video/log20-v2.mp4" style="--r: 1.778"><video controls preload="metadata" src="assets/video/log20-v2.mp4" onerror="this.parentNode.classList.add('missing')"></video><figcaption>TVC mount fully working</figcaption></figure>
+  </div>
+
+  <div class="prose">
+    <h2 id="compliant">Switching to a compliant mount</h2>
+    <p>In August I completely switched up my TVC system. I moved from 74mm airframes to a 66mm airframe to save mass. Trying to make the half mount 66mm compatible was a challenge, and a challenge I could not overcome. So I switched from this mount architecture to a compliant mount.</p>
+    <p>Basically rather than having two gimbals and a different gimballing point per axis, you don't have gimbals at all. Instead you have a compliant joint and two servos that "pull" or "push" the motor tube. Very similar to how TVC is done in the real space industry. My own compliant mount uses a 3D printed TPU joint, motor tube, and upper plate with the X and Y servos stacked on top of each other.</p>
+  </div>
+
+  <div class="figs figs-1">
+    <figure class="video" data-file="assets/video/log20-v3.mp4" style="--r: 1.778"><video controls preload="metadata" src="assets/video/log20-v3.mp4" onerror="this.parentNode.classList.add('missing')"></video><figcaption>Compliant TVC mount in action</figcaption></figure>
+  </div>
+
+  <div class="prose">
+    <h2 id="rocket">The rocket</h2>
+    <p>In September I began working on the hardware for the rocket itself. I got the airframe tubes, designed and 3D printed the nosecone, and did some integration tests of the TVC mount.</p>
+  </div>
+
+  <div class="figs figs-2">
+    <figure data-file="assets/img/log21-1.jpg" style="--r: 0.750; --w: 725px"><img src="assets/img/log21-1.jpg" alt="TVC rocket dev version 1" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>TVC rocket dev version 1</figcaption></figure>
+    <figure data-file="assets/img/log21-2.jpg" style="--r: 0.750; --w: 725px"><img src="assets/img/log21-2.jpg" alt="TVC rocket dev version 2" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>TVC rocket dev version 2</figcaption></figure>
+  </div>
+
+  <div class="prose">
+    <h2 id="new-mount">Back to a half mount</h2>
+    <p>I was having some alignment problems with the compliant TVC mount, so I had to design another TVC mount. This one is similar to a half mount. The inner and outer gimbals are almost identical to the half mount I designed previously, and the motor tube is inverted so it extends down from the two gimbals.</p>
+  </div>
+
+  <div class="figs figs-2">
+    <figure data-file="assets/img/log22-5.png" style="--r: 0.625; --w: 471px"><img src="assets/img/log22-5.png" alt="New TVC mount" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>New TVC mount</figcaption></figure>
+    <figure class="video" data-file="assets/video/log22-v2.mp4" style="--r: 0.562"><video controls preload="metadata" src="assets/video/log22-v2.mp4" onerror="this.parentNode.classList.add('missing')"></video><figcaption>TVC mount working</figcaption></figure>
+  </div>
+
+  <div class="prose">
+    <h2 id="end">Why the project ended</h2>
+    <p>At around the end of 2024 I realized that maybe building a guided rocket in a country with no rocketry regulations is not the best idea. Rocketry in India is by itself a gray area, and adding a control system to those rockets seems like I might be close to pushing some legal boundaries. Even if it's a very low chance, it's a chance I don't want to take.</p>
+    <p>I still want to build actively guided vehicles, and I really want to build something similar to Starship. So if I can't build rockets, what's the next best thing? That question turned into the <a href="tvc-hopper">TVC hopper</a>, which is what I've been working on since.</p>
+    <p class="more">This project was covered as it happened in Dev Logs <a href="post/april-may-2024">19</a>, <a href="post/june-august-2024">20</a>, <a href="post/september-october-2024">21</a> and <a href="post/november-december-2024">22</a>.</p>
   </div>
 </div>
 </main>
