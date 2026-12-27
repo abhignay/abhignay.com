@@ -13,14 +13,16 @@
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
   })();
 </script>
-<title>WatchPi | Abhigna Y</title>
-<meta name="description" content="An open-source watch with a 1.28 inch color display and some smarts.">
-<meta property="og:title" content="WatchPi | Abhigna Y">
-<meta property="og:description" content="An open-source watch with a 1.28 inch color display and some smarts.">
+<title>WatchPi: Open-Source RP2040 Smartwatch | Abhigna Y</title>
+<meta name="description" content="WatchPi, an open-source DIY smartwatch built around the Raspberry Pi RP2040, with a round 1.28 inch color display and custom watch faces.">
+<meta property="og:title" content="WatchPi: Open-Source RP2040 Smartwatch | Abhigna Y">
+<meta property="og:description" content="WatchPi, an open-source DIY smartwatch built around the Raspberry Pi RP2040, with a round 1.28 inch color display and custom watch faces.">
 <meta property="og:site_name" content="Abhigna Yerramreddikalva">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.abhignay.com/watchpi">
-<meta property="og:image" content="https://www.abhignay.com/assets/img/hopper-hero.jpg">
+<meta property="og:image" content="https://www.abhignay.com/assets/img/share/watchpi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.abhignay.com/watchpi">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -67,7 +69,7 @@
   </div>
   <div class="figs figs-3">
     <figure data-file="assets/img/watchpi-face-1.jpg" style="--r: 1.328; --w: 1282px"><img src="assets/img/watchpi-face-1.jpg" alt="First watch face" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>First attempt at designing a watch face</figcaption></figure>
-    <figure data-file="assets/img/watchpi-face-2.png" style="--r: 0.963; --w: 727px"><img src="assets/img/watchpi-face-2.png" alt="First aesthetic watch face" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>First aesthetic watch face</figcaption></figure>
+    <figure data-file="assets/img/watchpi-face-2.webp" style="--r: 0.963; --w: 727px"><img src="assets/img/watchpi-face-2.webp" alt="First aesthetic watch face" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>First aesthetic watch face</figcaption></figure>
     <figure data-file="assets/img/watchpi-face-3.jpg" style="--r: 0.753; --w: 727px"><img src="assets/img/watchpi-face-3.jpg" alt="Second watch face" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>Second watch face</figcaption></figure>
   </div>
 
@@ -77,7 +79,7 @@
   </div>
   <div class="figs figs-2">
     <figure data-file="assets/img/watchpi-battery.jpg" style="--r: 1.334; --w: 1287px"><img src="assets/img/watchpi-battery.jpg" alt="Battery sitting between the header pins" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>WatchPi battery Placement</figcaption></figure>
-    <figure data-file="assets/img/watchpi-side.jpg" style="--r: 1.333; --w: 4032px"><img src="assets/img/watchpi-side.jpg" alt="Side view of the watch" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>WatchPi Side Profile</figcaption></figure>
+    <figure data-file="assets/img/watchpi-side.jpg" style="--r: 1.333; --w: 2000px"><img src="assets/img/watchpi-side.jpg" alt="Side view of the watch" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>WatchPi Side Profile</figcaption></figure>
   </div>
   <div class="prose">
     <p>My other requirement for this watch is that it should have buttons to switch between watch faces, update time, etc. To do this I soldered some solid-core wire to a tactile pushbutton switch and called it a day. These buttons would be held by friction between the Waveshare Display module's header pin slot and the watch casing. Was this the most efficient or elegant way of including buttons? No. Does it work well? Yes. The last piece of the puzzle was the watch straps. I decided to use generic 22mm black watch straps, which give WatchPi this unique two-tone matte and glossy black look.</p>
@@ -86,8 +88,8 @@
     <p>At this point, all that's needed to turn this stack of parts into an actual watch is a watch case. For my first case design, my philosophy was to keep it as small and as low-profile as possible. The case diameter was 38mm and the height of the case was 12mm. Keep in mind that the Waveshare module had a diameter of around 35mm with a 3-4mm protrusion in the form of its USB-C port. To get around this without making the watch case bigger I decided to have a fairly large slot in the case for the USB-C port to stick out with an extrusion to cover the port.</p>
   </div>
   <div class="figs figs-2">
-    <figure data-file="assets/img/watchpi-case-r1-cad.png" style="--r: 1.039; --w: 663px"><img src="assets/img/watchpi-case-r1-cad.png" alt="CAD model of case r1" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>WatchPi Case r1 - CAD Model</figcaption></figure>
-    <figure data-file="assets/img/watchpi-case-r1-cad-2.png" style="--r: 1.260; --w: 605px"><img src="assets/img/watchpi-case-r1-cad-2.png" alt="CAD model of case r1 without parts" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>WatchPi Case r1 - CAD Model</figcaption></figure>
+    <figure data-file="assets/img/watchpi-case-r1-cad.webp" style="--r: 1.039; --w: 663px"><img src="assets/img/watchpi-case-r1-cad.webp" alt="CAD model of case r1" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>WatchPi Case r1 - CAD Model</figcaption></figure>
+    <figure data-file="assets/img/watchpi-case-r1-cad-2.webp" style="--r: 1.260; --w: 605px"><img src="assets/img/watchpi-case-r1-cad-2.webp" alt="CAD model of case r1 without parts" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>WatchPi Case r1 - CAD Model</figcaption></figure>
   </div>
   <div class="prose">
     <p>This case design didn't work for several reasons. It was difficult to print, difficult to integrate, and had very little room for adding extra functionalities. In fact, I had to break the front of the case to get the Waveshare module out as it was stuck inside.</p>
@@ -115,14 +117,14 @@
     <p>The final WatchPi case revision was r5. With case r5 all I did was move the button holes down by 2mm. Sometimes these revisions will have breakthrough changes; other times, all that changes is a single dimension.</p>
   </div>
   <div class="figs figs-2">
-    <figure data-file="assets/img/watchpi-case-r5-front.png" style="--r: 1.592; --w: 815px"><img src="assets/img/watchpi-case-r5-front.png" alt="Top view of case r5" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>WatchPi Case r5 - Top View</figcaption></figure>
-    <figure data-file="assets/img/watchpi-case-r5-back.png" style="--r: 1.060; --w: 808px"><img src="assets/img/watchpi-case-r5-back.png" alt="Bottom view of case r5" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>WatchPi Case r5 - Bottom View</figcaption></figure>
+    <figure data-file="assets/img/watchpi-case-r5-front.webp" style="--r: 1.592; --w: 815px"><img src="assets/img/watchpi-case-r5-front.webp" alt="Top view of case r5" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>WatchPi Case r5 - Top View</figcaption></figure>
+    <figure data-file="assets/img/watchpi-case-r5-back.webp" style="--r: 1.060; --w: 808px"><img src="assets/img/watchpi-case-r5-back.webp" alt="Bottom view of case r5" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>WatchPi Case r5 - Bottom View</figcaption></figure>
   </div>
   <div class="prose">
     <p>In total, there were 5 revisions of the WatchPi case.</p>
   </div>
   <div class="figs figs-2">
-    <figure data-file="assets/img/watchpi-case-revisions.png" style="--r: 1.873; --w: 1002px"><img src="assets/img/watchpi-case-revisions.png" alt="All five case revisions side by side" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>All WatchPi case revisions</figcaption></figure>
+    <figure data-file="assets/img/watchpi-case-revisions.webp" style="--r: 1.873; --w: 1002px"><img src="assets/img/watchpi-case-revisions.webp" alt="All five case revisions side by side" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>All WatchPi case revisions</figcaption></figure>
     <figure data-file="assets/img/watchpi-final.jpg" style="--r: 1.778; --w: 1920px"><img src="assets/img/watchpi-final.jpg" alt="The finished WatchPi on its strap" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>WatchPi fully integrated</figcaption></figure>
   </div>
 

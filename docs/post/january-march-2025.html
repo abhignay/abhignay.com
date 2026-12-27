@@ -13,14 +13,16 @@
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
   })();
 </script>
-<title>January - March 2025 | Abhigna Y</title>
+<title>Dev Log 23: EDF Hopper Build and Thrust Test (Jan-Mar 2025) | Abhigna Y</title>
 <meta name="description" content="Dev Log 23. Lander CAD, thrust tube and air ducts, then a switch from the EDF to counter-rotating motors.">
-<meta property="og:title" content="January - March 2025 | Abhigna Y">
+<meta property="og:title" content="Dev Log 23: EDF Hopper Build and Thrust Test (Jan-Mar 2025) | Abhigna Y">
 <meta property="og:description" content="Dev Log 23. Lander CAD, thrust tube and air ducts, then a switch from the EDF to counter-rotating motors.">
 <meta property="og:site_name" content="Abhigna Yerramreddikalva">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.abhignay.com/post/january-march-2025">
-<meta property="og:image" content="https://www.abhignay.com/assets/img/hopper-hero.jpg">
+<meta property="og:image" content="https://www.abhignay.com/assets/img/share/post-january-march-2025.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.abhignay.com/post/january-march-2025">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -59,7 +61,7 @@
     <p>Made progress on the CAD for the lander this month. The lander will be built out of two sections of 74mm cardboard tube as the airframe, very similar to the way I build rockets. The aft airframe will have the EDF assembly which has an EDF with an air duct and exhaust tube mounted to it. Right below the EDF exhaust tube I'll have 4 servos with thrust vanes mounted; these will be used to control the vehicle. In the forward airframe I'll have the nosecone, avionics, ESCs and camera (fig 1)</p>
   </div>
   <div class="figs figs-1">
-    <figure data-file="assets/img/log23-1.png" style="--r: 0.582; --w: 476px"><img src="../assets/img/log23-1.png" alt="Lander CAD" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 1 - Lander CAD</figcaption></figure>
+    <figure data-file="assets/img/log23-1.webp" style="--r: 0.582; --w: 476px"><img src="../assets/img/log23-1.webp" alt="Lander CAD" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 1 - Lander CAD</figcaption></figure>
   </div>
   <div class="prose">
     <p>Making the thrust tube (fig 2) was quite straightforward. The opening matched the diameter of the EDF, and the exhaust port was around 12mm smaller than the opening diameter. Why the 12mm you may ask? It's because it looked cool in CAD, I haven't done any calculations to figure out the ideal exhaust port diameter, but I will do that soon enough.</p>
@@ -77,7 +79,7 @@
     <p>Also designed a test stand (fig 4) for the vehicle. It's going to be made out of a 2020 aluminum extrusion with a load cell on the bottom to measure EDF thrust and a load cell on one of the "arms" for the jet vane characterization.</p>
   </div>
   <div class="figs figs-1">
-    <figure data-file="assets/img/log23-4.png" style="--r: 0.985; --w: 782px"><img src="../assets/img/log23-4.png" alt="Test stand" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 4 - Test stand</figcaption></figure>
+    <figure data-file="assets/img/log23-4.webp" style="--r: 0.985; --w: 782px"><img src="../assets/img/log23-4.webp" alt="Test stand" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 4 - Test stand</figcaption></figure>
   </div>
   <div class="prose">
     <p>Apart from CAD I also made a new GCS UI (fig 5) for this project. Went back to the layout of a big GCS with rapidly updating graphs and just a ton of data like I did with GCS v1. It also has a big box with various controls of the vehicle in the middle. The GCS displays data from both the lander and also the catch tower.</p>
@@ -91,7 +93,7 @@
     <p>I'm scrapping the idea of using the cardboard tubes, instead I'll use the power of 3D printing and carbon fiber rods for structure. So far what I have going on is having three 4mm diameter CF rods for the structure and 3D printing all other components (fig 6).</p>
   </div>
   <div class="figs figs-1">
-    <figure data-file="assets/img/log23-6.png" style="--r: 0.452; --w: 368px"><img src="../assets/img/log23-6.png" alt="Lander v2" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 6 - Lander v2</figcaption></figure>
+    <figure data-file="assets/img/log23-6.webp" style="--r: 0.452; --w: 368px"><img src="../assets/img/log23-6.webp" alt="Lander v2" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 6 - Lander v2</figcaption></figure>
   </div>
   <div class="prose">
     <p>Eventually I switched to using two 8mm 500mm long CF rods, should have a design ready next month.</p>

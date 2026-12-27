@@ -66,7 +66,9 @@ PAGE = """<!DOCTYPE html>
 <meta property="og:site_name" content="{name}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{site}/assets/img/hopper-hero.jpg">
+<meta property="og:image" content="{site}/assets/img/share/{share}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canonical}">{robots}{structured}
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
@@ -314,6 +316,13 @@ def structured_data():
     return f'\n<script type="application/ld+json">\n{data}\n</script>'
 
 
+def share_image(path):
+    """Picture shown when a page is shared: docs/assets/img/share/<page>.jpg
+    (1200 x 630), with "/" in the address written as "-". Pages without one use index.jpg."""
+    name = (path.strip("/").replace("/", "-") or "index") + ".jpg"
+    return name if (OUT / "assets" / "img" / "share" / name).exists() else "index.jpg"
+
+
 def build():
     social = "\n".join(f'      <li><a href="{url}">{name}</a></li>' for name, url in SOCIAL)
     urls = []
@@ -354,6 +363,7 @@ def build():
             canonical=canonical,
             site=SITE,
             name=NAME,
+            share=share_image(path),
             structured=structured_data() if path == "" else "",
             robots='\n<meta name="robots" content="noindex">' if hidden else "",
         )
@@ -368,6 +378,9 @@ def build():
         + sitemap + "</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     print("built sitemap.xml and robots.txt")
+    for img in sorted((OUT / "assets" / "img").rglob("*.*")):
+        if img.stat().st_size > 1_000_000:
+            print(f"BIG PHOTO: {img.name} ({img.stat().st_size / 1048576:.1f} MB) - run: py tools/shrink_images.py")
 
 
 if __name__ == "__main__":

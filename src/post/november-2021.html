@@ -1,4 +1,4 @@
-title: November 2021 | Abhigna Y
+title: Dev Log 4: First TFAC Flight Computer Assembled (Nov 2021) | Abhigna Y
 description: Dev Log 4. First TFAC assembled, a barometer driver written, and a start on the Kalman filter.
 nav: archive
 ---
@@ -14,13 +14,13 @@ nav: archive
     <p>To start with, I assembled the first TFAC PCB (Fig 1) which at first had some issues connecting to the SPI flash chip as the chip was not compatible with the library I was using and the library itself had some issues. With a change in the library and flash chip, TFAC works flawlessly!</p>
   </div>
   <div class="figs figs-1">
-    {{img log4-1.png | The first assembled TFAC flight computer | (Fig 1) The first assembled TFAC flight computer}}
+    {{img log4-1.webp | The first assembled TFAC flight computer | (Fig 1) The first assembled TFAC flight computer}}
   </div>
   <div class="prose">
     <p>A 3D printable mounting bracket (Fig 2) was also designed for TFAC, however the screw holes were off by a couple millimeters so the holes on TFAC and the holes on the mount didn’t quite match up. I intend to fix this in the next revision which should be designed and sent to the 3D printing house in December.</p>
   </div>
   <div class="figs figs-1">
-    {{img log4-2.png | Prototype mounting bracket for TFAC | (Fig 2) Prototype mounting bracket for TFAC}}
+    {{img log4-2.webp | Prototype mounting bracket for TFAC | (Fig 2) Prototype mounting bracket for TFAC}}
   </div>
   <div class="prose">
     <p>I also wrote a driver in C++ for the barometer sensor on TFAC, which was a good learning experience. Most of November consisted of me writing/attempting to write TFAC’s flight software. Even though significant progress wasn’t made I would still consider it valuable. I am now a lot more comfortable working in the C++ environment and I know much more about interfacing with sensors, SPI devices, etc.</p>

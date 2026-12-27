@@ -13,14 +13,16 @@
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
   })();
 </script>
-<title>June - July 2023 | Abhigna Y</title>
+<title>Dev Log 15: Air MK1 Rebuild and TFAC r2 (Jun-Jul 2023) | Abhigna Y</title>
 <meta name="description" content="Dev Log 15. Third attempt at Air MK1, a blown-up TFAC, and TFAC r2.">
-<meta property="og:title" content="June - July 2023 | Abhigna Y">
+<meta property="og:title" content="Dev Log 15: Air MK1 Rebuild and TFAC r2 (Jun-Jul 2023) | Abhigna Y">
 <meta property="og:description" content="Dev Log 15. Third attempt at Air MK1, a blown-up TFAC, and TFAC r2.">
 <meta property="og:site_name" content="Abhigna Yerramreddikalva">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.abhignay.com/post/june-july-2023">
-<meta property="og:image" content="https://www.abhignay.com/assets/img/hopper-hero.jpg">
+<meta property="og:image" content="https://www.abhignay.com/assets/img/share/post-june-july-2023.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.abhignay.com/post/june-july-2023">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -66,15 +68,15 @@
     <p>I also made some progress on actually building the vehicle. I designed and 3D printed a cutting jig for the RunCam (fig 2, fig 3), and also cut out the forward airframe to size (fig 4).</p>
   </div>
   <div class="figs figs-3">
-    <figure data-file="assets/img/log15-2.png" style="--r: 1.032; --w: 653px"><img src="../assets/img/log15-2.png" alt="Camera cutout jig" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 2 - Camera cutout jig</figcaption></figure>
+    <figure data-file="assets/img/log15-2.webp" style="--r: 1.032; --w: 653px"><img src="../assets/img/log15-2.webp" alt="Camera cutout jig" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 2 - Camera cutout jig</figcaption></figure>
     <figure data-file="assets/img/log15-3.jpg" style="--r: 1.444; --w: 1203px"><img src="../assets/img/log15-3.jpg" alt="Camera sticking out of airframe" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 3 - Camera sticking out of airframe</figcaption></figure>
-    <figure data-file="assets/img/log15-4.png" style="--r: 1.097; --w: 611px"><img src="../assets/img/log15-4.png" alt="Airframe cut out" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 4 - Airframe cut out</figcaption></figure>
+    <figure data-file="assets/img/log15-4.webp" style="--r: 1.097; --w: 611px"><img src="../assets/img/log15-4.webp" alt="Airframe cut out" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 4 - Airframe cut out</figcaption></figure>
   </div>
   <div class="prose">
     <p>After this, disaster struck. One fine evening while powering TFAC with a LiPo I made the magic smoke. A while before this I soldered together an XT60 connector with a very weird color scheme: Black - Positive, White - Negative (fig 5). Under the impression that I'd followed the common electronics convention of black wires corresponding to the negative terminal, I plugged the black wire (+11.1V) to the negative terminal of TFAC, and the white wire (GND) to the positive terminal of TFAC. Upon plugging in the battery I heard a loud pop and then a small cloud of smoke rise from the back of TFAC. Very unfortunate and probably one of the worst (and saddest) electronics moments I've ever had. I'd blown the buck converter and one of the load switches. (fig 6, 7)</p>
   </div>
   <div class="figs figs-3">
-    <figure data-file="assets/img/log15-5.png" style="--r: 1.256; --w: 579px"><img src="../assets/img/log15-5.png" alt="The worst XT60 connector ever made" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 5 - The worst XT60 connector ever made</figcaption></figure>
+    <figure data-file="assets/img/log15-5.webp" style="--r: 1.256; --w: 579px"><img src="../assets/img/log15-5.webp" alt="The worst XT60 connector ever made" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 5 - The worst XT60 connector ever made</figcaption></figure>
     <figure data-file="assets/img/log15-6.jpg" style="--r: 1.251; --w: 1001px"><img src="../assets/img/log15-6.jpg" alt="TFAC after the big smoke" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 6 - TFAC after the big smoke</figcaption></figure>
     <figure data-file="assets/img/log15-7.jpg" style="--r: 1.333; --w: 640px"><img src="../assets/img/log15-7.jpg" alt="The blown up buck converter" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 7 - The blown up buck converter</figcaption></figure>
   </div>

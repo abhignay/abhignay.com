@@ -13,14 +13,16 @@
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
   })();
 </script>
-<title>April 2023 - May 2023 | Abhigna Y</title>
+<title>Dev Log 14: WatchPi Faces and Case Design (Apr-May 2023) | Abhigna Y</title>
 <meta name="description" content="Dev Log 14. Watch faces, five case revisions, and the name WatchPi.">
-<meta property="og:title" content="April 2023 - May 2023 | Abhigna Y">
+<meta property="og:title" content="Dev Log 14: WatchPi Faces and Case Design (Apr-May 2023) | Abhigna Y">
 <meta property="og:description" content="Dev Log 14. Watch faces, five case revisions, and the name WatchPi.">
 <meta property="og:site_name" content="Abhigna Yerramreddikalva">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.abhignay.com/post/april-2023-may-2023">
-<meta property="og:image" content="https://www.abhignay.com/assets/img/hopper-hero.jpg">
+<meta property="og:image" content="https://www.abhignay.com/assets/img/share/post-april-2023-may-2023.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.abhignay.com/post/april-2023-may-2023">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -60,9 +62,9 @@
     <p>First I began working on the watch faces, then moved onto the actual time ticking software and other miscellaneous stuff. My first go at the watch face was dead simple; time (hour, minute, second) in big text in the middle of the screen, and the date right below it (fig 1).</p>
   </div>
   <div class="figs figs-3">
-    <figure data-file="assets/img/log14-1.jpg" style="--r: 1.328; --w: 8160px"><img src="../assets/img/log14-1.jpg" alt="first attempt at a watch face" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 1 - first attempt at a watch face</figcaption></figure>
-    <figure data-file="assets/img/log14-2.jpg" style="--r: 0.753; --w: 6144px"><img src="../assets/img/log14-2.jpg" alt="second watch face" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 2 - second watch face</figcaption></figure>
-    <figure data-file="assets/img/log14-3.jpg" style="--r: 0.753; --w: 6144px"><img src="../assets/img/log14-3.jpg" alt="third watch face" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 3 - third watch face</figcaption></figure>
+    <figure data-file="assets/img/log14-1.jpg" style="--r: 1.328; --w: 2000px"><img src="../assets/img/log14-1.jpg" alt="first attempt at a watch face" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 1 - first attempt at a watch face</figcaption></figure>
+    <figure data-file="assets/img/log14-2.jpg" style="--r: 0.753; --w: 1506px"><img src="../assets/img/log14-2.jpg" alt="second watch face" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 2 - second watch face</figcaption></figure>
+    <figure data-file="assets/img/log14-3.jpg" style="--r: 0.753; --w: 1506px"><img src="../assets/img/log14-3.jpg" alt="third watch face" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 3 - third watch face</figcaption></figure>
   </div>
   <div class="prose">
     <p>Once I had a basic understanding of how all the display drivers worked I had a go at making a proper watch face. I wanted this to be clean and simple. Time in the center, date at the top and temperature and battery percentage at the bottom. All separated by nice little lines.</p>
@@ -70,7 +72,7 @@
     <p>I also designed a basic case for the watch (fig 4). I wanted it to be very small and low profile so what I did is make a case just big enough for the circular part of the display module to fit in and have a cutout for the USB-C extrusion to prod out of. This extrusion will be covered by a cap and there is an identical cap at the back for symmetry. Also there are two buttons on either side of the watch.</p>
   </div>
   <div class="figs figs-1">
-    <figure data-file="assets/img/log14-4.png" style="--r: 2.232; --w: 1589px"><img src="../assets/img/log14-4.png" alt="Watch Case v1 CAD model in Fusion 360" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 4 - Watch Case v1 CAD model in Fusion 360</figcaption></figure>
+    <figure data-file="assets/img/log14-4.webp" style="--r: 2.232; --w: 1589px"><img src="../assets/img/log14-4.webp" alt="Watch Case v1 CAD model in Fusion 360" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 4 - Watch Case v1 CAD model in Fusion 360</figcaption></figure>
   </div>
   <div class="prose">
     <h2>Project Update - May 2023</h2>
@@ -83,7 +85,7 @@
     <p>So I redesigned the case from scratch (fig 6). No more extremely thin walls and weird protrusions, the whole module is now going to fit nicely inside the case. I bumped up the case diameter a whole 7mm and cut out a contour-ish shape for the USB protrusion to fit in. This version didn't have any buttons.</p>
   </div>
   <div class="figs figs-1">
-    <figure data-file="assets/img/log14-6.png" style="--r: 2.377; --w: 1210px"><img src="../assets/img/log14-6.png" alt="case v2" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 6 - case v2</figcaption></figure>
+    <figure data-file="assets/img/log14-6.webp" style="--r: 2.377; --w: 1210px"><img src="../assets/img/log14-6.webp" alt="case v2" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 6 - case v2</figcaption></figure>
   </div>
   <div class="prose">
     <p>After printing and testing the 2nd version of the case I realized there were still some kinks I needed to iron out, so I did that and more with the 3rd version of the case. Then I had to fix the positioning and size of the USB-C port hole, then added some buttons which I did with the 4th version. Finally the 5th version changed the position of the buttons so they rest better inside the case. Iterative design (fig 7)!</p>

@@ -13,14 +13,16 @@
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
   })();
 </script>
-<title>August-October 2023 | Abhigna Y</title>
+<title>Dev Log 16: TFAC r3 and an Arduboy Clone (Aug-Oct 2023) | Abhigna Y</title>
 <meta name="description" content="Dev Log 16. TFAC r3 boards assembled, Air MK1 forward section, and the first Arduboy clone designs.">
-<meta property="og:title" content="August-October 2023 | Abhigna Y">
+<meta property="og:title" content="Dev Log 16: TFAC r3 and an Arduboy Clone (Aug-Oct 2023) | Abhigna Y">
 <meta property="og:description" content="Dev Log 16. TFAC r3 boards assembled, Air MK1 forward section, and the first Arduboy clone designs.">
 <meta property="og:site_name" content="Abhigna Yerramreddikalva">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.abhignay.com/post/august-october-2023">
-<meta property="og:image" content="https://www.abhignay.com/assets/img/hopper-hero.jpg">
+<meta property="og:image" content="https://www.abhignay.com/assets/img/share/post-august-october-2023.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.abhignay.com/post/august-october-2023">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -65,7 +67,7 @@
     <p>The GNSS radio sort of works. It comes up on the I2C bus (fig 3), but doesn't give any data when connected to the antenna. I suspect this is an issue with the antenna rather than the board layout, but I'll have to test it out with another antenna to actually figure that out.</p>
   </div>
   <div class="figs figs-2">
-    <figure data-file="assets/img/log16-2.jpg" style="--r: 0.750; --w: 3072px"><img src="../assets/img/log16-2.jpg" alt="TFAC r3 fully assembled" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 2 - TFAC r3 fully assembled</figcaption></figure>
+    <figure data-file="assets/img/log16-2.jpg" style="--r: 0.750; --w: 1500px"><img src="../assets/img/log16-2.jpg" alt="TFAC r3 fully assembled" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 2 - TFAC r3 fully assembled</figcaption></figure>
     <figure data-file="assets/img/log16-3.png" style="--r: 2.178; --w: 342px"><img src="../assets/img/log16-3.png" alt="I2C scanner showing all the sensors!" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 3 - I2C scanner showing all the sensors!</figcaption></figure>
   </div>
   <div class="prose">
@@ -93,7 +95,7 @@
     <p>The next thing I had to do with Air MK1 was work on the aft airframe; fins, centering rings, things like that. I designed laser-cuttable files of those components and sent them to get laser cut (fig 8).</p>
   </div>
   <div class="figs figs-1">
-    <figure data-file="assets/img/log16-8.png" style="--r: 1.715; --w: 741px"><img src="../assets/img/log16-8.png" alt="fins and centering rings laser cut" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 8 - fins and centering rings laser cut</figcaption></figure>
+    <figure data-file="assets/img/log16-8.webp" style="--r: 1.715; --w: 741px"><img src="../assets/img/log16-8.webp" alt="fins and centering rings laser cut" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>fig 8 - fins and centering rings laser cut</figcaption></figure>
   </div>
   <div class="prose">
     <p>While waiting on all those parts I was inspired by a Short Circuit video on the Arduboy game console to make my own. My first PCB design (fig 9) was using an RP2040, at that time I didn't get the fact that the Arduboy was an AVR-based ecosystem. Once I figured that out I switched to using an Arduino Pro Micro as my microcontroller (fig 10).</p>

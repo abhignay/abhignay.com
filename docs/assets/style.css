@@ -353,7 +353,7 @@ h2 + .parts { margin-top: 1.5rem; }
 }
 
 /* Highlights: the VSSUT photo a little smaller than full width. */
-img[src$="vssut.png"] { max-width: min(100%, 32rem); }
+img[src$="vssut.webp"] { max-width: min(100%, 32rem); }
 .project figure.missing::before { aspect-ratio: 1 / 1; min-height: 0; }
 .project .when { flex-direction: row; align-items: center; flex-wrap: wrap; padding-top: 0; margin-bottom: 0.6rem; }
 @media (max-width: 46rem) {
