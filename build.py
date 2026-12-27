@@ -8,6 +8,7 @@ No dependencies beyond Python 3. Images, CSS and PDFs live in docs/assets/ and
 are not touched by the build.
 """
 import html
+import json
 import pathlib
 import re
 import struct
@@ -16,6 +17,7 @@ ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
 OUT = ROOT / "docs"
 SITE = "https://www.abhignay.com"  # used for canonical links and the sitemap
+NAME = "Abhigna Yerramreddikalva"  # the site name search engines show
 
 NAV = [
     ("index", "Projects"),
@@ -61,11 +63,12 @@ PAGE = """<!DOCTYPE html>
 <meta name="description" content="{description}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
+<meta property="og:site_name" content="{name}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{site}/assets/img/hopper-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="{canonical}">{robots}
+<link rel="canonical" href="{canonical}">{robots}{structured}
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +94,7 @@ PAGE = """<!DOCTYPE html>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>&copy; Abhigna Y</p>
+    <p>&copy; {name}</p>
     <ul>
 {social}
     </ul>
@@ -295,6 +298,22 @@ def clean_link(match):
     return f'{start}{path}{rest}"'
 
 
+def structured_data():
+    """Tells search engines the site's name and whose site it is (home page only)."""
+    person = {
+        "@type": "Person", "@id": f"{SITE}/#person", "name": NAME,
+        "alternateName": ["Abhigna Y", "Abhignay"], "url": f"{SITE}/",
+        "sameAs": [url for _, url in SOCIAL],
+    }
+    site = {
+        "@type": "WebSite", "@id": f"{SITE}/#website", "name": NAME,
+        "alternateName": ["Abhigna Y", "abhignay.com"], "url": f"{SITE}/",
+        "about": {"@id": f"{SITE}/#person"},
+    }
+    data = json.dumps({"@context": "https://schema.org", "@graph": [site, person]}, indent=2)
+    return f'\n<script type="application/ld+json">\n{data}\n</script>'
+
+
 def build():
     social = "\n".join(f'      <li><a href="{url}">{name}</a></li>' for name, url in SOCIAL)
     urls = []
@@ -334,6 +353,8 @@ def build():
             root=root,
             canonical=canonical,
             site=SITE,
+            name=NAME,
+            structured=structured_data() if path == "" else "",
             robots='\n<meta name="robots" content="noindex">' if hidden else "",
         )
         dest = OUT / rel
