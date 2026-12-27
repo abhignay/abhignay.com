@@ -1,0 +1,113 @@
+title: Build log entry 5 | Hopper Build Log | Abhigna Y
+description: The tethered test flights of hopper block 2, from December 9th to December 15th.
+nav: index
+---
+<div class="wrap">
+  <header class="page-head">
+    <a class="back" href="index.html">Build log</a>
+    <h1>Tethered Test Flights</h1>
+    <p class="when">December 15th 2026</p>
+  </header>
+
+  <div class="prose">
+    <p>The last log ended with me realizing that I can't find the right trims while I'm holding the hopper, because my hand is part of the system. So in this log I'm going to be detailing the tethered flights I did between December 9th and December 15th, where I finally got my hands off it. The numbering continues from the last log, so these are IFT 19 to 42.</p>
+    <p>For these flights the hopper hangs from a hook on my ceiling, with a bit of bungee at the top of the line to soften the catch. It starts out hanging about 0.35 meters off the ground, lifts itself off the line, and the line goes slack as it climbs. From there it's completely on its own. If it tips over or aborts, the line catches it before it hits the ground. I still did a motors-off bench test before most of the flights to check the new settings.</p>
+
+    <h2>Pre IFT 19</h2>
+    <p>My first try at a tether was from the ground, with lines running from the legs to weights on the floor. That didn't go well. The lines pulled the hopper down and tipped it, and I ended up holding on to it for most of the flight anyway. While testing after that, the motors jumped straight from 40% to 85% throttle with the hopper still sitting on the ground, and the upper motor didn't spin up properly. It got really hot, sounded grindy, and 4 of its coils had black residue on them. So I replaced the motor and moved to a tether from above.</p>
+    <p>I also made a couple of changes to the software. The tilt abort now uses the total tilt, so a diagonal lean cuts the motors as early as a straight one. I raised the limit on the pitch I term from 10 to 15 degrees as well, since it kept running into it.</p>
+
+    <h2>IFT 19 - 26: Chasing trims</h2>
+  </div>
+
+  <div class="table-scroll">
+    <table class="flights">
+      <thead>
+        <tr><th scope="col">Flight</th><th scope="col">Results of the test</th><th scope="col">Changes for the next flight</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>IFT 19</td><td>First flight with the new upper motor. I'd dropped the new Y- servo hard on the ground and broke it, so I put the old one back on for this flight. The hopper leaned about 13 degrees in pitch within the first second or so, drifted, and the two side wires went taut and stayed that way for a good while. They were partly holding the hopper up and twisting it, spin went up to 300 deg/s. The abort worked and cut the motors as soon as the total tilt passed 25 degrees.</td><td>Pitch trim from -14 to -20.</td></tr>
+        <tr><td>IFT 20</td><td>The wires caught it very shortly after it reached hover throttle. It leaned about 15 degrees diagonally, swung over and crashed by my chair, and the log cut off 1.5 seconds in. The bigger pitch trim didn't help at all.</td><td>A hang test. I let the hopper hang from the line with the motors at a fixed 62%, which isn't enough to lift off, so the I terms can settle without me or the wires in the way. It held itself level for 32 seconds and gave me trims of -16 pitch and +6 yaw. Longer side wires too.</td></tr>
+        <tr><td>IFT 21</td><td>This one actually worked! It lifted off level and stayed within 1-2 degrees for the first 2.5 seconds, completely hands off. After about 4 seconds it drifted into the chair and got flung across the room. The log stopped mid flight because my abort function went straight into dumping data to the SD card, which blocks everything else. One asterisk on this flight, there was another rope tied to one of the legs, which was probably helping to hold it steady.</td><td>The abort now cuts the motors and keeps logging for 4 seconds before it dumps any data. Yaw trim +8, and a new prop because the old one was nicked.</td></tr>
+        <tr><td>IFT 22</td><td>Leaned about 10 degrees right after takeoff, drifted, and then the tether went taut and yanked it past 35 degrees. The new abort logic worked and kept logging the whole way through.</td><td>Zip tied the upper motor's wires and strapped the battery down properly. I also made a proper routine for zeroing: let it hang until it's completely still, debias the gyro, zero the orientation, then launch.</td></tr>
+        <tr><td>IFT 23</td><td>Same thing again. I saw the same failure happening and hit the abort from the ground station. The zeroing routine did its job, so a bad attitude reference wasn't the problem.</td><td>Hover altitude from 0.5 to 0.75 meters so there's more slack in the line.</td></tr>
+        <tr><td>IFT 24</td><td>It almost immediately started tilting even with plenty of slack, so it wasn't the slack either.</td><td>Another hang test, this time without the side rope. It turns out that rope had been holding the hopper in place during the first hang test, so those trims were wrong. A carbon fiber rod also broke off after one of these flights, so I had to reprint and reassemble parts of the hopper. The hang test after that gave me -26 pitch and +12 yaw.</td></tr>
+        <tr><td>IFT 25</td><td>Pitch is finally sorted, it stayed under 2 degrees the whole flight. Yaw still leaned about 15 degrees though, so +12 was way too much. I aborted it at 1.7 seconds.</td><td>Yaw trim to 0.</td></tr>
+        <tr><td>IFT 26</td><td>Now it leaned the opposite way in yaw, and pitch leaned 8 degrees too. There was a big spin kick right at liftoff, from -57 to +94 deg/s. So it isn't just the trims, something is shoving the hopper as it leaves the line.</td><td>A swivel on the tether so the line can't store any twist, and a throttle ramp instead of jumping straight from 40% to hover throttle. Yaw trim +5.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <h2>IFT 27 - 31: It was the rope</h2>
+  </div>
+
+  <div class="table-scroll">
+    <table class="flights">
+      <thead>
+        <tr><th scope="col">Flight</th><th scope="col">Results of the test</th><th scope="col">Changes for the next flight</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>IFT 27</td><td>The swivel made the actual problem really obvious. The hopper was spinning up before it even took off, reaching -125 deg/s while it was still hanging. The roll controller stopped that spin but overshot the other way, and then the hopper tipped past 35 degrees in yaw and aborted. The throttle ramp worked great though.</td><td>Run the roll controller during motor startup as well, and keep the 8% motor split on from the very start.</td></tr>
+        <tr><td>IFT 28</td><td>Spin before takeoff is fixed, it stayed within 25 deg/s for pretty much all of startup. It climbed smoothly to 0.75 meters but slowly leaned over to 11 degrees, drifted about a meter, and the tether yanked it.</td><td>Trims to -22 pitch and +4 yaw.</td></tr>
+        <tr><td>IFT 29</td><td>Almost exactly the same flight, even with the new trims. It leaned to about 10 degrees and drifted the same way across the room. Watching the video I noticed that the nylon rope doesn't fall down as the hopper takes off, it bunches up. It's a twisted rope, so when it goes slack it springs into a stiff bend and pushes on the top of the mast.</td><td>Replaced the nylon rope with a braided cloth rope that hangs limp, and added a new bracket with an eyebolt.</td></tr>
+        <tr><td>IFT 30</td><td>The rope really was the problem. The hopper stayed within 3 degrees for the first 1.6 seconds, and this time it drifted the other way. It still ended with the tether going taut and tipping it over.</td><td>Hover altitude up to 0.9 meters, hover feedforward of 17.4N for the extra weight of the bracket, and reset the roll I term at takeoff.</td></tr>
+        <tr><td>IFT 31</td><td>A clean takeoff to 0.9 meters in 1.8 seconds, with an average tilt of 2.4 degrees on the way up. It stayed upright the whole time until it drifted about a meter and the rope caught it. It was still spinning quite a bit, up to 94 deg/s before the rope went taut.</td><td>Roll trim from 3 to 5, pitch trim to -21.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <p>After IFT 31 I also did a few short untethered hops from the floor. Those aren't part of this log, but there's a bit about them on the <a href="../hopperv2.html#testing">Hopper v2</a> page. The hopper drifted just as much without the rope, so I went back to the tether.</p>
+
+    <h2>IFT 32 - 37: Getting stable</h2>
+  </div>
+
+  <div class="table-scroll">
+    <table class="flights">
+      <thead>
+        <tr><th scope="col">Flight</th><th scope="col">Results of the test</th><th scope="col">Changes for the next flight</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>IFT 32</td><td>The roll trim fixed the spin, it stayed under 22 deg/s. The lean slowly grew to 9 degrees over 2 seconds, it drifted about a meter to the left and the rope caught it. After the abort it swung across the room like a pendulum.</td><td>Outer pitch and yaw gain from 2.5 to 3.5.</td></tr>
+        <tr><td>IFT 33</td><td>No oscillations with the higher gain, and it leaned a little less. Same ending though. Both of these flights leaned the same way and needed almost the same correction, so this time the trims were worth changing.</td><td>Trims to -27 pitch and +1 yaw.</td></tr>
+        <tr><td>IFT 34</td><td>The tightest attitude hold so far! It stayed within 3 degrees for 3.4 seconds with nothing touching it. Then the LiDAR dropped out for 0.6 seconds, the altitude controller thought the hopper had stopped climbing and pushed the throttle up, and it shot up to 1.34 meters before the rope caught it.</td><td>Nothing, I wanted to see if it would repeat.</td></tr>
+        <tr><td>IFT 35</td><td>It didn't. The altitude hold was good this time with no LiDAR dropouts, but the hopper turned about 50 degrees during the flight and the lean kept growing, 13 degrees by 3 seconds.</td><td>Trims in between the last two sets, -25 pitch and +1.5 yaw.</td></tr>
+        <tr><td>IFT 36</td><td>The best start yet, it never went above 2 degrees for the first 2 seconds and hovered in place for about 2.5 seconds. Then it ran out of pitch control. The controller was asking for -43 degrees of vane but the limit is 35, so it tipped over towards my desk.</td><td>The -25 pitch trim only leaves about 10 degrees of vane in that direction. I can't move the desk, so I turned the hopper around 180 degrees on the line so that the push lands on the side with more room.</td></tr>
+        <tr><td>IFT 37</td><td>Turning it around worked and the vanes stayed inside their limit. It held an average of 3.1 degrees for 2.3 seconds, then drifted into the rope again.</td><td>A fence, which is just a line strung between two tripods, to stop the drift before the rope does.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <h2>IFT 38 - 42: Fighting the drift</h2>
+  </div>
+
+  <div class="table-scroll">
+    <table class="flights">
+      <thead>
+        <tr><th scope="col">Flight</th><th scope="col">Results of the test</th><th scope="col">Changes for the next flight</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>IFT 38</td><td>It drifted towards the chair, which was the side that didn't have the fence. It never touched the fence, the rope just caught it like every other flight.</td><td>Pitch trim to -19, since the last two flights both needed about 6 degrees less, and a hover altitude of 0.8 meters.</td></tr>
+        <tr><td>IFT 39</td><td>Leaned and drifted left this time, the opposite of the last two flights. It looked like the correction it needs depends on which way the hopper is facing when it takes off, and it turns by a different amount during startup every time.</td><td>Turn on heading hold so it always takes off facing the same way.</td></tr>
+        <tr><td>IFT 40</td><td>The heading hold overshot. It was supposed to hold 90 degrees and went to 126, and it was still turning back during the flight. It also needed just as much pitch correction as before, so the heading idea was wrong. I aborted because it came too close to my chair.</td><td>Heading hold off. Pitch trim to -24, in the middle of everything I've seen, and pitch and yaw Ki up from 0.22 to 0.35 so the I terms catch up faster.</td></tr>
+        <tr><td>IFT 41</td><td>No wobble from the higher Ki, and it held upright for about 2 seconds before drifting off in the direction that didn't have the fence. I lost the data for this one.</td><td>Shorten the tether. The hopper now hangs at 0.74 meters and hovers at 0.9, so there's only about 15 cm of slack and it can't build up much speed before the rope catches it.</td></tr>
+        <tr><td>IFT 42</td><td>The best flight so far! It climbed to 0.9 meters, held within 5 degrees for about 3 seconds and stayed roughly in place the whole time instead of drifting off. What ended it was spin. The hopper turned 64 degrees during startup and twisted up the rope, and a short rope is a lot stiffer, so it unwound during the flight and spun the hopper up to -78 deg/s.</td><td>Hold the heading at 0, the way it was hanging, so the rope never gets twisted in the first place.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <p>The hopper can hold itself upright now, which it definitely couldn't do at the start of the week. What it can't do is hold its position. Nothing on the vehicle measures sideways movement, so even a lean of 2 or 3 degrees makes it slide about a meter in 2 to 3 seconds, and then the rope yanks the top of the mast and tips it over. No amount of trim or gain changes will fix that. Next up is an optical flow sensor, so the hopper can see how fast it's drifting and do something about it.</p>
+  </div>
+
+  <!-- Flight videos and data go here once the CSVs and videos are added.
+       Copy the flight-viewer block from entry-4.html and fill in the list. -->
+
+  <!-- Link to the entries before and after this one. Leave <span></span> where there is none. -->
+  <nav class="pager" aria-label="Build log entries">
+    <a href="entry-4.html">Older: Build log entry 4</a>
+    <span></span>
+  </nav>
+</div>
